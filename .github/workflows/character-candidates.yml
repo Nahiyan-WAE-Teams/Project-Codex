@@ -92,6 +92,13 @@ jobs:
           cp LICENSE "$GITHUB_WORKSPACE/out/provenance/ARA-CODE-LICENSE.txt"
           cp scripts/ASSETS_LICENSE.txt "$GITHUB_WORKSPACE/out/provenance/ARA-ASSETS-LICENSE.txt"
           cp "$GITHUB_WORKSPACE/out-provenance.txt" "$GITHUB_WORKSPACE/out/provenance/SOURCE.txt"
+          {
+            echo "MakeHuman source revision:"
+            git -C vendor/mh rev-parse HEAD
+            echo
+            echo "Downloaded source archive checksums:"
+            find vendor/dl -type f -name '*.zip' -print0 | sort -z | xargs -0 -r sha256sum
+          } > "$GITHUB_WORKSPACE/out/provenance/INPUT-SHA256.txt"
           cat > "$GITHUB_WORKSPACE/out/provenance/GENERATION.txt" <<EOF
           PROJECT CODEX character candidate generation
           Generator: Ara 3D Gen
