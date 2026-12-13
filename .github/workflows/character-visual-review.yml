@@ -1,0 +1,83 @@
+name: Character Visual Review
+
+on:
+  push:
+    branches:
+      - tools/character-visual-review
+    paths:
+      - .github/workflows/character-visual-review.yml
+      - scripts/assets/render_character_review.py
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful character-candidate workflow run ID"
+        required: true
+        default: "49122742936"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: codex-character-visual-review
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Import and render character candidates in Blender
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout PROJECT CODEX
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+
+      - name: Download generated character artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: project-codex-character-candidates-4
+          path: candidate_bundle
+          run-id: ${{ github.event.inputs.source_run_id || '49122742936' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render front, side and rear inspection views
+        run: |
+          mkdir -p review_output
+          blender --background --factory-startup --python scripts/assets/render_character_review.py -- candidate_bundle/operative_female_candidate.glb candidate_bundle/operative_male_candidate.glb review_output
+
+      - name: Build visual review montage
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          root = Path("review_output")
+          files = [
+              "female_front.png", "female_side.png", "female_rear.png",
+              "male_front.png", "male_side.png", "male_rear.png",
+          ]
+          thumbs = []
+          for name in files:
+              im = Image.open(root / name).convert("RGB")
+              im.thumbnail((600, 760))
+              canvas = Image.new("RGB", (620, 800), "white")
+              canvas.paste(im, ((620-im.width)//2, 28))
+              ImageDraw.Draw(canvas).text((16, 8), name.replace(".png", "").replace("_", " ").upper(), fill="black")
+              thumbs.append(canvas)
+          montage = Image.new("RGB", (620*3, 800*2), (235,235,235))
+          for i, im in enumerate(thumbs):
+              montage.paste(im, ((i%3)*620, (i//3)*800))
+          montage.save(root / "character_pair_review_montage.jpg", quality=92)
+          PY
+
+      - name: Upload visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-codex-character-visual-review
+          path: review_output/
+          if-no-files-found: error
+          retention-days: 14
