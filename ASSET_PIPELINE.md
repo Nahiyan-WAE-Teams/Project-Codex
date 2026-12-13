@@ -14,6 +14,8 @@ The first pipeline accepts CC0-1.0 only. Each entry requires an exact HTTPS down
 - [Quaternius](https://quaternius.com): use only packs whose individual page explicitly identifies CC0.
 - OpenGameArt: licence varies by submission; review each item individually.
 - [KinemIQ Free Game Animations](https://huggingface.co/datasets/Kinemiq/free-game-animations): the selected 35-clip GLB archive is labelled CC0-1.0 and includes a bundled README licence statement. Do not use the separate mixed-licence 460-clip library as though it were all CC0.
+- [Mint realistic soldier catalogue](https://mint.gg/free-3d-models/collection/warriors-and-soldiers/realistic): model pages report CC0-1.0 and downloadable GLB files. Inspect each individual model's rig and mesh facts; the inspected Special Forces Soldier is static/unrigged.
+- [CodeLove Character Soldier](https://models.codelove.in/models/mini-arena-character-soldier/): CC0 rigged GLB, but extremely low-poly/stylised. Engineering candidate only, not final tactical art.
 
 ## First curated shortlist
 
@@ -62,5 +64,6 @@ Assets are staged as a downloadable workflow artifact, not silently committed as
 - Review artifact: project-codex-asset-batch-12, 7,725,203 bytes, expires 2026-12-27.
 - KinemIQ archive downloaded and checksum-verified; bundled CC0 README and 35 GLB animation clips inspected.
 - First environment batch contains Modular Industrial Pipes 01, Barrel 02 and Barrel 03. Dependency-complete extraction was verified in earlier successful asset runs.
-- Character/animation/weapon shortlist documented. A first animation pack is now acquired for import evaluation; character model and firearm/first-person animation acquisition remain open.
+- Additional tactical soldier sources researched. Mint's inspected Special Forces Soldier is CC0 but static/unrigged; CodeLove's inspected Character Soldier is rigged but too stylised/low-poly for final art direction. Neither was added to the production manifest.
+- Character/animation/weapon shortlist documented. Character model and firearm/first-person animation acquisition remain open.
 - Godot import, material review, collision setup, rig retargeting, optimisation and target-device performance remain untested.
