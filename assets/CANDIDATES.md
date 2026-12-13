@@ -40,3 +40,15 @@ Character rigs, weapon models, weapon animations, vehicles, helicopter assets, t
 - Review artifact: `project-codex-polyhaven-batch-8` (expires 2026-12-27).
 - The resolver packages external glTF buffers/textures with their model and validates every referenced dependency before declaring success.
 - Remaining candidates in the table are research-only and have not been downloaded.
+
+
+## Realistic military environment and vehicle source research (2026-12-13)
+
+| Candidate source | Verified source facts | Decision |
+|---|---|---|
+| [Mint — Realistic FPS and Military Props](https://mint.gg/free-3d-models/collection/fps-and-military-props/realistic) | Catalogue reports 52 realistic CC0 models, 1,473–19,982 triangles, GLB with embedded PBR materials/textures on individual pages. Includes barricades, containers, crates, fuel drums, radios, generators and turrets. | High-priority discovery source for static props. Exact item page, actual geometry, textures and CC0 evidence still required for each selection. |
+| [Mint — Realistic Military Vehicles](https://mint.gg/free-3d-models/collection/military-vehicles/realistic) | Catalogue reports 23 realistic CC0 models, 18,646–19,980 triangles, GLB. | Candidate source for static vehicle meshes. Exact pages must be inspected for dimensions, materials, interior detail, wheel/door/rotor rigging and animation support. |
+| [Mint — Attack Helicopter](https://mint.gg/free-3d-models/attack-helicopter) | CC0-1.0; 2 MB GLB; 19,600 triangles; 1 mesh, 1 material, 3 textures; described as static. | Promising visual/mesh candidate only. Rotor, doors, landing gear and flight animation would need authored rigs/animation; no assumption of interactivity. |
+| [Mint — Realistic Game Props and Environment Assets](https://mint.gg/free-3d-models/collection/game-props-and-environment-assets/realistic) | Catalogue reports 110 realistic CC0 models, 1,986–19,976 triangles, GLB. | Candidate discovery source for set dressing. Exact model-by-model inspection required. |
+
+These catalogue pages are source indexes, not bulk approval. Do not download mixed-style bundles or add catalogue entries to the manifest without exact item-level inspection.
