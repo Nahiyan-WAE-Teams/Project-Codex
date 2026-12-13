@@ -18,7 +18,7 @@
 3. Run a headless editor import to catch project import and GDScript parsing errors.
 4. Run tests/run_tests.gd when the project test runner is introduced.
 
-The Godot job intentionally remains skipped while the repository has no project.godot. Once a Godot project is committed, .ci/godot-version.txt becomes mandatory. The version must match the engine version selected and recorded during Phase 00. Do not guess or silently float the engine version.
+The Godot validation job runs its project-detection step on every CI run. If project.godot is absent, the engine-install/import/test steps are skipped. Once a Godot project is committed, .ci/godot-version.txt becomes mandatory. The version must match the engine version selected and recorded during Phase 00. Do not guess or silently float the engine version.
 
 ## Test growth
 
