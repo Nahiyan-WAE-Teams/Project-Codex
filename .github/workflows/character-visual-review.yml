@@ -31,11 +31,15 @@ jobs:
       - name: Checkout PROJECT CODEX
         uses: actions/checkout@v4
 
-      - name: Install Blender
+      - name: Install Blender and ImageMagick
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender imagemagick
           blender --version
+
+      - name: Install NumPy into Blender's embedded Python
+        run: |
+          blender --background --python-expr "import ensurepip; ensurepip.bootstrap(); from pip._internal.cli.main import main; raise SystemExit(main(['install', '--user', 'numpy']))"
 
       - name: Download generated character artifact
         uses: actions/download-artifact@v4
@@ -52,27 +56,12 @@ jobs:
 
       - name: Build visual review montage
         run: |
-          python3 - <<'PY'
-          from PIL import Image, ImageOps, ImageDraw
-          from pathlib import Path
-          root = Path("review_output")
-          files = [
-              "female_front.png", "female_side.png", "female_rear.png",
-              "male_front.png", "male_side.png", "male_rear.png",
-          ]
-          thumbs = []
-          for name in files:
-              im = Image.open(root / name).convert("RGB")
-              im.thumbnail((600, 760))
-              canvas = Image.new("RGB", (620, 800), "white")
-              canvas.paste(im, ((620-im.width)//2, 28))
-              ImageDraw.Draw(canvas).text((16, 8), name.replace(".png", "").replace("_", " ").upper(), fill="black")
-              thumbs.append(canvas)
-          montage = Image.new("RGB", (620*3, 800*2), (235,235,235))
-          for i, im in enumerate(thumbs):
-              montage.paste(im, ((i%3)*620, (i//3)*800))
-          montage.save(root / "character_pair_review_montage.jpg", quality=92)
-          PY
+          montage \
+            review_output/female_front.png review_output/female_side.png review_output/female_rear.png \
+            review_output/male_front.png review_output/male_side.png review_output/male_rear.png \
+            -set label '%f' -font DejaVu-Sans -pointsize 16 \
+            -geometry 600x800+8+8 -tile 3x2 \
+            review_output/character_pair_review_montage.jpg
 
       - name: Upload visual review
         uses: actions/upload-artifact@v4
