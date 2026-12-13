@@ -120,3 +120,12 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
   - Barrel 03: `5ef6e2ac5bd11dcd82b90c5043c7b0b0c950bfeb1bebde11880b9f3871acf70f`
 - Uploaded review artifact: `project-codex-polyhaven-batch-8`, 5,458,474 bytes, expires 2026-12-27.
 - Status boundary: files are downloaded and structurally validated as complete glTF sets. They have not yet been imported into a Godot project, optimised, collision-configured or tested on the target Android device.
+
+
+## 2026-12-13 — Character, animation and weapon asset research
+
+- Added `assets/CANDIDATES-CHARACTERS-WEAPONS.md` with official publisher pages and per-pack CC0 evidence for Universal Base Characters, Ultimate Modular Men, Universal Animation Library, Universal Animation Library 2, Kenney Animated Characters 3, Ultimate Guns Pack and Animated Guns Pack.
+- Added explicit rig, skeleton, animation, first-person viewmodel, weapon pivot, texture, polycount and Android import acceptance gates.
+- Identified the missing first-person asset family: a verified arm/hand rig with complete weapon-specific fire, reload, aim, inspect, switch and malfunction clips.
+- No character/weapon binaries were downloaded in this step. Official Quaternius pages expose download controls but not stable direct archive URLs in the available source view; no guessed URL or checksum was committed.
+- Existing environment asset acquisition remains successful. Character/weapon acquisition is now a separately tracked intake batch.
