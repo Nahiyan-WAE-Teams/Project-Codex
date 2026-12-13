@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "id": "modular_industrial_pipes_01",
+      "format": "gltf"
+    },
+    {
+      "id": "Barrel_02",
+      "format": "gltf"
+    },
+    {
+      "id": "barrel_03",
+      "format": "gltf"
+    }
+  ]
+}
