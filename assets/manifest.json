@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "accepted_licenses": [
+      "CC0-1.0"
+    ],
+    "require_sha256": true,
+    "require_source_page": true,
+    "require_license_evidence": true
+  },
+  "assets": []
+}
