@@ -43,6 +43,13 @@ def choose_file(tree, wanted_format):
     path, item = matches[0]
     return path, item
 
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        parsed = urllib.parse.urlparse(new_url)
+        if parsed.scheme != "https" or parsed.hostname not in ALLOWED_REDIRECT_HOSTS:
+            raise ResolveError("Redirect target is not an approved HTTPS host: " + new_url)
+        return super().redirect_request(request, response, code, message, headers, new_url)
+
 def download_and_hash(url, expected_size, target):
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in ALLOWED_REDIRECT_HOSTS:
@@ -52,7 +59,8 @@ def download_and_hash(url, expected_size, target):
     md5 = hashlib.md5()
     total = 0
     target.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(req, timeout=90) as response:
+    opener = urllib.request.build_opener(SafeRedirect())
+    with opener.open(req, timeout=90) as response:
         final = urllib.parse.urlparse(response.geturl())
         if final.scheme != "https" or final.hostname not in ALLOWED_REDIRECT_HOSTS:
             raise ResolveError("Download redirected to unapproved host: " + str(final.hostname))
