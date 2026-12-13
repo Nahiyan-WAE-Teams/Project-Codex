@@ -1,69 +1,89 @@
 # PROJECT CODEX — Asset Acquisition Pipeline
 
-**Status:** The Poly Haven resolver and dependency-complete acquisition flow have passed live GitHub Actions. The first three environment models and the first CC0 humanoid animation pack are staged in a review artifact. No asset has yet passed Godot import, retargeting or target-device acceptance.
+**Status:** Commercial-safe asset intake policy adopted. Existing CC0 assets remain eligible. The downloader enforces licence allowlisting, explicit commercial-use/redistribution/modification flags, attribution records, SHA-256 pinning and safe archive handling. Visual and Godot/device acceptance remain separate gates.
+
+## Global visual standard
+
+All production 3D assets must be realistic and visually coherent with a grounded modern military game. This requirement applies to characters, civilians, weapons, attachments, vehicles, helicopters, buildings, interiors, terrain, vegetation, rocks, water, props, equipment, electronics, debris and effects.
+
+Reject Minecraft-like block forms, Roblox-like proportions, toy-like/cartoon presentation, deliberately simplistic low-poly art and assets that visibly clash with the realistic art direction. "Low-poly" is not automatically a rejection if it is merely an optimised realistic mesh, but the final rendered result must remain realistic. Optimisation must preserve silhouette, material response and close-range credibility.
 
 ## Licence policy
 
-The first pipeline accepts CC0-1.0 only. Each entry requires an exact HTTPS download URL and source page, allowed redirect hosts, author, exact licence evidence, SHA-256 digest, archive type and safe destination. CC-BY, GPL, custom terms and Quaternius Asset License (QAL) are rejected and need separate review. Quaternius publishes both CC0 packs and QAL assets. Check the exact pack page. QAL permits game use but prohibits redistribution of raw assets as standalone assets, so QAL files must not enter this public repository or downloadable asset bundle.
+The production pipeline accepts only individually verified licences from this allowlist:
+
+- **CC0-1.0:** preferred.
+- **CC BY 4.0:** allowed only with exact attribution text and a retained attribution record.
+- **MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause:** allowed only when the exact asset's licence file/source evidence is verified and all notices are preserved.
+
+Reject non-commercial licences (including CC BY-NC), personal-use-only terms, unknown or ambiguous licences, unapproved custom licences, and share-alike licences unless a separate legal review explicitly approves the asset and its downstream obligations. A marketplace label such as "free" is not licence evidence. A model's page, its bundled licence and any dependencies must agree. Do not assume a whole pack shares one licence.
+
+For each asset, explicitly record and verify commercial use, redistribution, modification, attribution requirements, author, source page, exact licence URL/evidence, and SHA-256. The pipeline must fail closed if any required permission is missing or false. Do not treat a licence ID alone as proof that the specific uploader had authority to grant those rights. This is an engineering intake policy, not a legal opinion or warranty of title.
 
 ## Candidate sources
 
-- [Poly Haven](https://polyhaven.com): models, textures and HDRIs are CC0. Its public API provides asset metadata, file URLs, sizes and file hashes. When using the live API in a product/service, include a clear Poly Haven credit and unique User-Agent.
+- [Poly Haven](https://polyhaven.com): models, textures and HDRIs are CC0. Preserve source metadata and required API credit when using the live API in a product/service.
 - [Kenney](https://kenney.nl/assets): asset-page downloads are stated to be CC0. Verify the included licence file for each pack.
 - [ambientCG](https://ambientcg.com): downloadable assets are CC0. Verify each asset page and preserve source metadata.
-- [Quaternius](https://quaternius.com): use only packs whose individual page explicitly identifies CC0.
+- [Quaternius](https://quaternius.com): use only packs whose individual page explicitly identifies an accepted licence. Quaternius Asset License (QAL) is not automatically accepted.
 - OpenGameArt: licence varies by submission; review each item individually.
 - [KinemIQ Free Game Animations](https://huggingface.co/datasets/Kinemiq/free-game-animations): the selected 35-clip GLB archive is labelled CC0-1.0 and includes a bundled README licence statement. Do not use the separate mixed-licence 460-clip library as though it were all CC0.
-- [Mint realistic soldier catalogue](https://mint.gg/free-3d-models/collection/warriors-and-soldiers/realistic): model pages report CC0-1.0 and downloadable GLB files. Inspect each individual model's rig and mesh facts; the inspected Special Forces Soldier is static/unrigged.
-- [CodeLove Character Soldier](https://models.codelove.in/models/mini-arena-character-soldier/): CC0 rigged GLB, but extremely low-poly/stylised. Engineering candidate only, not final tactical art.
+- [Mint realistic soldier catalogue](https://mint.gg/free-3d-models/collection/warriors-and-soldiers/realistic): individual pages report CC0-1.0; inspect each model's actual mesh, rig, weights and licence evidence. The inspected Special Forces Soldier is static/unrigged and is not an animation-ready production character.
+- [CodeLove Character Soldier](https://models.codelove.in/models/mini-arena-character-soldier/): CC0 rigged GLB, but its extremely stylised/low-poly appearance fails the global production visual standard. Do not use as final game art.
 
-## First curated shortlist
+## Quality and acceptance gates
 
-See [assets/CANDIDATES.md](assets/CANDIDATES.md) for industrial/environment assets and [assets/CANDIDATES-CHARACTERS-WEAPONS.md](assets/CANDIDATES-CHARACTERS-WEAPONS.md) for character, animation and weapon candidates. Candidate status is not approval. Each item needs exact archive retrieval, licence-file inspection, SHA-256 pinning, archive inspection, mobile suitability review and Godot import testing before it can enter the production asset set.
+Every candidate passes all gates before production approval:
+
+1. **Visual:** realistic appearance, credible proportions/silhouette, material quality, consistent scale and no stylised mismatch. Inspect the actual model/render, not just a marketing thumbnail.
+2. **Licence:** exact source and licence evidence; verified commercial use, redistribution and modification permissions; attribution obligations recorded; dependencies checked individually.
+3. **Integrity:** exact HTTPS URL, explicit redirect-host allowlist, pinned SHA-256 calculated from downloaded bytes, archive inspection and provenance record.
+4. **Technical:** format, dependencies, geometry, normals, UVs, pivots, scale, skeleton, skin weights, animation tracks, material count, texture dimensions and collision needs checked as relevant.
+5. **Mobile:** LOD/mesh and texture budgets, memory and rendering cost reviewed for the Android target.
+6. **Engine:** imported into the selected Godot version, materials and skeleton checked, then tested in the actual game context.
+7. **Replacement:** stable asset IDs, documented interfaces, skeleton/material conventions and references so an asset can be replaced without breaking gameplay.
+
+Candidate discovery is not approval. Downloaded is not inspected. Inspected is not imported. Imported is not device-tested. Do not promote status without evidence.
 
 ## Workflow
 
-1. Select a candidate and inspect its source page and exact licence evidence.
-2. Obtain its exact downloadable file URL and publisher metadata.
-3. In a trusted review environment, download once, calculate SHA-256, inspect archive contents and confirm the included licence evidence.
-4. Add the pinned entry to assets/manifest.json.
-5. Add the exact Poly Haven asset ID and requested file format to assets/polyhaven-selection.json.
-6. GitHub Actions resolves Poly Haven selections against the live catalogue and file API, checks the model type, downloads the exact selected file, verifies the publisher-reported byte size and MD5 when supplied, and calculates SHA-256 from the actual bytes.
-7. The resolver writes a generated checksum-pinned manifest and resolution report into the workflow staging directory. The generated manifest is an artifact for review; it does not silently rewrite the committed manifest.
-8. The existing downloader validates the committed and generated manifests, reuses only cached archives whose SHA-256 matches, safely extracts ZIPs, and writes provenance records.
-9. The workflow uploads the assets, generated manifest and resolution report as a 14-day artifact for review and deliberate import into Godot.
+1. Select a candidate and inspect its exact source page, licence evidence and actual rendered asset.
+2. Obtain exact downloadable file URL and publisher metadata.
+3. Verify rights for the asset and every included dependency; record permissions and attribution.
+4. Download once in a trusted review environment, calculate SHA-256, inspect archive contents and retain licence evidence.
+5. Add a pinned entry to assets/manifest.json. Do not add an asset with guessed metadata or hashes.
+6. For Poly Haven, add the exact asset ID and requested format to assets/polyhaven-selection.json.
+7. GitHub Actions resolves selected Poly Haven assets, checks model type, downloads the selected file and dependencies, verifies publisher byte size/MD5 when supplied, and calculates SHA-256 from actual bytes.
+8. The resolver writes a generated checksum-pinned manifest and report into staging; it does not silently rewrite the committed manifest.
+9. The downloader validates licence permissions and manifest data, reuses only checksum-matching cache files, safely extracts archives and writes provenance records.
+10. Review the staged asset artifact before deliberate Godot import and acceptance.
 
-The Poly Haven API's file metadata hash is not a substitute for the pipeline's required SHA-256 digest. Do not put an unverified or guessed digest into the manifest.
+The publisher/API hash is not a substitute for the pipeline SHA-256. Never invent a digest or assume a redirect host.
 
-## Safety
+## Safety and repository handling
 
-- HTTPS only; every download redirect hop must remain on an explicit source host allowlist.
-- CC0-1.0 only; SHA-256 required; no floating latest URLs without a pinned content digest.
-- Download and extraction size limits.
-- ZIP path traversal, symlink and suspicious compression-ratio checks.
+- HTTPS only; every redirect hop must remain on an explicit source-host allowlist.
+- SHA-256 required; no floating unpinned binary URLs.
+- Download/extraction size limits; ZIP traversal, symlink and suspicious compression-ratio protections.
 - Existing output destinations are never overwritten.
-- Read-only repository permissions; no secrets, APK build, Android export or release action.
-- No website scraping or uncontrolled bulk downloads.
+- No uncontrolled scraping or catalogue mirroring.
+- Do not commit restricted raw asset packs to a public repository. Keep approved runtime files and licence notices in a controlled, versioned asset store or private repository as appropriate.
+- CI uses read-only repository permissions. No APK/AAB export, Android packaging, signing or release action.
+- Keep source archives separate from optimised runtime assets; do not ship unused source formats.
 
 ## Categories to source
 
-Player/enemy models, rigs and animations; weapons and attachments; vehicles; modular military, industrial and civilian environments; architecture and interiors; vegetation and terrain; PBR materials; sky/HDRI/weather resources; UI fonts/icons; sound effects, ambience and music. Audio requires the same licence/provenance review.
-
-Prioritise coherent art direction, scale, rig quality, mobile polycount and texture budgets. Do not choose assets merely to fill categories.
+Realistic player/enemy/civilian characters, rigs and animations; weapons and attachments; cars/trucks/helicopters; modular military, industrial and civilian environments; architecture and interiors; vegetation and terrain; PBR materials; sky/HDRI/weather resources; UI fonts/icons; sound effects, ambience and music. Audio requires the same licence and provenance review. UI visuals must also match the serious military-cyber art direction.
 
 ## Storage
 
-Assets are staged as a downloadable workflow artifact, not silently committed as binaries. Later decide between Git LFS and a versioned asset store after checking storage/bandwidth limits. Keep source archives separate from optimised runtime assets; do not ship unused source files.
+Assets are staged as workflow artifacts for review, not silently committed as binaries. Later choose Git LFS, a versioned asset store or private object storage after checking storage/bandwidth limits and licence redistribution terms. Retain source archives, optimised runtime files, licence notices and a machine-readable provenance register.
 
-## Status
+## Current verified status
 
-- Manifest contains one checksum-pinned CC0 animation archive.
-- Downloader implements checksum verification and safe extraction.
-- Normal CI validates the manifest without downloading assets.
-- Successful combined asset workflow: [run 49119848284](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119848284).
-- Review artifact: project-codex-asset-batch-12, 7,725,203 bytes, expires 2026-12-27.
-- KinemIQ archive downloaded and checksum-verified; bundled CC0 README and 35 GLB animation clips inspected.
-- First environment batch contains Modular Industrial Pipes 01, Barrel 02 and Barrel 03. Dependency-complete extraction was verified in earlier successful asset runs.
-- Additional tactical soldier sources researched. Mint's inspected Special Forces Soldier is CC0 but static/unrigged; CodeLove's inspected Character Soldier is rigged but too stylised/low-poly for final art direction. Neither was added to the production manifest.
-- Character/animation/weapon shortlist documented. Character model and firearm/first-person animation acquisition remain open.
-- Godot import, material review, collision setup, rig retargeting, optimisation and target-device performance remain untested.
+- Existing committed KinemIQ animation archive is CC0-1.0, checksum-verified, and includes a bundled licence statement. It remains eligible under the updated policy.
+- Existing Poly Haven environment batch contains Modular Industrial Pipes 01, Barrel 02 and Barrel 03. Dependency-complete GLTF payloads were verified in prior asset workflow runs.
+- Previous successful combined asset workflow: [run 49119848284](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119848284). Its artifact was time-limited; do not assume it remains downloadable.
+- KinemIQ clips have not been imported, retargeted or device-tested.
+- Environment models have not passed Godot import, material review, optimisation or target-device testing.
+- No realistic rigged tactical character or final-quality first-person weapon/arms set has yet been acquired.
