@@ -28,3 +28,29 @@ A candidate is not production-approved from its marketplace thumbnail or licence
 | [Vinish — Rigged Sci-Fi Soldiers](https://vinish.dev/free-3d-models/sci-fi-soldiers) | CC BY 4.0; commercial use and modification allowed with credit; 17-bone skinned humanoid models, 19K–32K triangles, idle/walk/run. | **Technical rig candidate, not final art direction.** Sci-fi appearance does not meet the grounded modern military requirement without substantial redesign; limited skeleton/animation coverage must be assessed. |
 
 Important: realistic static human meshes are not interchangeable with animated player/enemy models. A production character must pass anatomy, rig, skin-weight, deformation, animation retargeting and close-range visual tests. Do not lower the visual standard merely because a model is CC0.
+
+## Matched male/female protagonist asset research (2026-12-13)
+
+The selectable protagonist feature requires two equally credible, realistic human characters. A matching pair is preferred, but do not sacrifice the global visual standard, rig quality or licence safety to obtain both from one pack.
+
+| Candidate | Verified source facts | Decision |
+|---|---|---|
+| [Realistic Human Characters — Male + Female (gamedesignsxdx)](https://gamedesignsxdx.itch.io/realistic-human-characters) | Paid pack ($24.99 minimum at time of research), six GLB variants plus FBX/OBJ/Blender source and textures. Includes one male and one female, each with two clothed variants and a base body. Each GLB has a 53-joint skin. Approx. 96,708–154,660 triangles per full variant. No animation clips. Page says inspect included README and licence; commercial terms are not fully reproduced on the public listing. | **Closest matched-pair candidate, not approved yet.** Outfits are civilian, not tactical. Exact included licence must be inspected before purchase/use. High polygon counts need retopology/LOD and mobile profiling. Rig deformation and Godot import remain untested. No purchase/download made. |
+| [Diverse Rigged Character Pack Vol. 1 — DevallAssets](https://devallassets.itch.io/diverse-rigged-character-pack-vol-1-9-game-ready-humans) | Paid CC0 pack ($19.99 minimum at time of research), 9 GLB/Blend humans, male and female variants, 53-bone rigs, embedded PBR textures, 15K–22K vertices per character. Clothing is casual everyday apparel, not tactical. | **Promising CC0 human base/secondary cast source, not yet protagonist-approved.** Seller's realism claim needs direct visual inspection. Tactical gear and outfit adaptation would be substantial. Purchase/download not made; no binary/hash or Godot test. |
+| [Rigged Characters Sampler — akuyzer](https://akuyzer.itch.io/rigged-characters-sampler-free) | Free; stated usable in personal and commercial projects, with no raw-file resale/redistribution. GLB/FBX, embedded PBR textures, skeleton and skin weights. Includes outdoor man, rugged man and police officer; no female character, no animation clips. AI-assisted disclosure. | **Not a matched pair.** Could be an NPC/rig fixture only after visual and licence review. No download/checksum. |
+| [EvonX free rigged characters](https://evonx.ai/free-game-assets/rigged-3d-characters) | Page states CC0, 24-bone humanoid skeleton, 12 clips in one GLB. The page explicitly describes mannequin-style segmented characters with rigid skinning. | **Rejected for production protagonists.** Segmented rigid skinning and mannequin style fail the realistic-human requirement. |
+| [Grab3D Man Base Mesh](https://grab3d.com/models/characters/man-base-character/) | CC0 page lists 4K PBR, high-detail 262,348 triangles, separate rigged version and walk/run clips; rigged GLB 11 MB. Male only on this listing. | **Male-only technical candidate.** Excessive source density needs mobile optimisation; no compatible female pair verified. Page metadata and included licence file must be checked against actual download before approval. |
+
+### Current acquisition conclusion
+No candidate in this research batch meets every protagonist acceptance gate. The gamedesignsxdx pack is the closest same-pack male/female rigged pair, but its public listing does not expose the full licence terms, its clothing is not tactical, and its models are high-poly. DevallAssets has a clear CC0 claim and both genders but civilian clothing and realism still require inspection. Do not purchase, download or approve either without explicit budget approval and exact licence/content verification.
+
+### Required protagonist asset acceptance
+- Both male and female models must be genuinely realistic and visually equivalent in quality/detail.
+- Full-body third-person meshes plus dedicated first-person arms/hands or a validated shared viewmodel strategy.
+- Compatible humanoid skeleton mapping to the existing KinemIQ 66-joint animation source, with retarget/deformation tests; do not assume bone count alone proves compatibility.
+- Skin weights and deformation inspected at shoulders, elbows, wrists, hips, knees, ankles, neck and fingers.
+- Tactical clothing and gear must fit each body correctly; no simple scaling of one gender's outfit onto the other without deformation/fit checks.
+- Weapon grip, reload, aim, climb, crouch, sprint, hit reaction, death/recovery and interaction coverage.
+- Commercial use, modification and in-game redistribution rights verified for the exact model, textures, clothing, hair, rig and all dependencies.
+- LODs, texture budgets, mesh budgets and Android performance validated on the target device.
+- Selection persists by stable character ID in campaign saves; gameplay stats, hitbox rules, equipment capacity, mission access and progression remain identical.
