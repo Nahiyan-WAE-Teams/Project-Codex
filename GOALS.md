@@ -28,7 +28,6 @@ The game should reward:
 - Selected character identity persists through saves, checkpoints, mission transitions and cinematics.
 - Character-specific full-body and first-person arms/hands assets are correctly matched.
 - Same 20 missions, objectives, progression and rewards for both choices.
-- 
 - Responsive first-person movement and camera.
 - Touchscreen-first control layout, configurable for device ergonomics.
 - Weapon switching, firing, reload, recoil and weapon feedback.
