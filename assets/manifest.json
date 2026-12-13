@@ -8,5 +8,28 @@
     "require_source_page": true,
     "require_license_evidence": true
   },
-  "assets": []
+  "assets": [
+    {
+      "id": "kinemiq-free-humanoid-animations-glb",
+      "name": "KinemIQ Free Humanoid Animations (GLB)",
+      "category": "character_animations",
+      "source_url": "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/main/KinemIQ_Free_Animations_CC0_GLB.zip",
+      "source_page": "https://huggingface.co/datasets/Kinemiq/free-game-animations",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "KinemIQ (animation source: Quaternius Universal Animation Library)",
+      "license_id": "CC0-1.0",
+      "filename": "KinemIQ_Free_Animations_CC0_GLB.zip",
+      "sha256": "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc",
+      "destination": "animations/kinemiq-free-humanoid-glb",
+      "archive_format": "zip",
+      "allowed_hosts": [
+        "huggingface.co",
+        "cas-bridge.xethub.hf.co",
+        "cdn-lfs.huggingface.co",
+        "cdn-lfs-us-1.huggingface.co"
+      ],
+      "max_download_bytes": 20971520,
+      "max_unpacked_bytes": 104857600
+    }
+  ]
 }
