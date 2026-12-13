@@ -195,3 +195,27 @@ The public repository is currently public. The strict intake policy blocks known
 - No character was visually approved, imported into Godot, rig-tested, retargeted, equipped or profiled on Android.
 - The male/female protagonist feature remains design-approved but unimplemented.
 - No APK/AAB was built.
+
+
+## 2026-12-13 — Ara male/female candidate generation workflow
+
+**Status:** Workflow implemented; first run failed before asset acquisition and was corrected; second generation run is still in progress at the MakeHuman asset-library setup step.
+
+### Implementation
+- Pinned the generator to upstream `olatunde85/3d-gen` commit `c89f63078333b91d98b051aeebdf931015e0b374`.
+- Added `assets/character-generation/operative_male.params.json` and `operative_female.params.json`. Both use the same soldier clothing/equipment configuration, with the female file setting the generator's female gender parameter and a compatible hairstyle.
+- Added `.github/workflows/character-candidates.yml`. It checks out the pinned generator in an isolated runner directory, installs dependencies, builds the MakeHuman CC0 asset library, exports two rigged animated GLBs, retains source licence/provenance files and uploads a 14-day artifact. It does not build APK/AAB files.
+- Added `scripts/assets/validate_character_glb.py` to check GLB 2.0 integrity, mesh geometry, skin weights, skeleton size, animation presence and the `WeaponR` socket. This is a structural check only, not a visual or gameplay approval.
+- The upstream README and source parameter file were inspected. The selected `The Soldier` preset includes fatigue shirt/trousers, combat boots, tactical vest, helmet and belt; the generator supports gender values 0 (female) and 1 (male). The CLI supports parameter-file exports and high-detail GLB output.
+
+### Workflow evidence
+- First run [49122327302](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49122327302) failed at Node setup because the npm cache path referred to the second checkout before it existed. No generator download or asset generation occurred in that attempt.
+- Removed the premature npm cache path.
+- Second run [49122381577](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49122381577): Node/Python setup, pinned upstream checkout, source revision check and npm dependency installation passed. MakeHuman asset-library setup is still running; candidate exports, GLB validation and artifact upload have not completed.
+- Ordinary repository CI passed on commit `f69f2b328560522219c6937065d80086cab78d56` (run 127).
+
+### Acceptance boundary
+- No generated GLB has been received or visually reviewed yet.
+- Even after structural validation, the pair remains unapproved until face/anatomy quality, tactical clothing fit, animation/weapon hand contact, first-person arms, Godot import, LODs and Android performance are reviewed.
+- No new character binary is currently recorded as acquired or production-approved.
+- No APK/AAB was built.
