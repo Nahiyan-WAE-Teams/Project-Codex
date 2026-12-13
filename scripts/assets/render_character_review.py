@@ -1,13 +1,11 @@
 """Headless Blender import/render pass for PROJECT CODEX character candidates.
 
-This is a visual-inspection aid, not an approval or gameplay test. It imports the
-actual skinned GLB through Blender's glTF importer and renders three views per
-candidate with materials enabled.
+Imports the actual skinned GLB through Blender's glTF importer and renders
+front, side and rear views with materials enabled. This is a review aid only.
 """
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -28,8 +26,9 @@ def args_after_separator():
 def reset_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for datablocks in (bpy.data.meshes, bpy.data.curves, bpy.data.materials, bpy.data.cameras, bpy.data.lights, bpy.data.actions, bpy.data.armatures):
-        pass
+    for action in list(bpy.data.actions):
+        bpy.data.actions.remove(action)
+    bpy.context.view_layer.update()
 
 
 def imported_objects(path: Path):
@@ -47,8 +46,8 @@ def world_bounds(objects):
             points.append(obj.matrix_world @ Vector(corner))
     if not points:
         raise RuntimeError("No mesh bounds found after GLB import")
-    mins = Vector((min(p[i] for p in points) for i in range(3)))
-    maxs = Vector((max(p[i] for p in points) for i in range(3)))
+    mins = Vector(tuple(min(p[i] for p in points) for i in range(3)))
+    maxs = Vector(tuple(max(p[i] for p in points) for i in range(3)))
     return mins, maxs
 
 
@@ -61,7 +60,6 @@ def add_area_light(name, location, energy, size, target):
     bpy.context.collection.objects.link(obj)
     obj.location = location
     obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
-    return obj
 
 
 def render_candidate(glb: Path, gender: str, out_dir: Path):
@@ -72,22 +70,23 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
     mins, maxs = world_bounds(imported)
     center = (mins + maxs) * 0.5
     dimensions = maxs - mins
-    height = max(dimensions.z, 1.0)
-    width = max(dimensions.x, 0.5)
-    depth = max(dimensions.y, 0.5)
+    height = max(float(dimensions.z), 1.0)
+    width = max(float(dimensions.x), 0.5)
+    depth = max(float(dimensions.y), 0.5)
 
-    # Keep the source model in its imported rest pose. Do not fake animation approval.
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
-    scene.eevee.taa_render_samples = 48 if hasattr(scene, "eevee") else 0
+    engine_ids = [item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
+    if hasattr(scene, "eevee"):
+        scene.eevee.taa_render_samples = 48
     scene.render.resolution_x = 900
     scene.render.resolution_y = 1200
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
-    scene.world.color = (0.055, 0.065, 0.08)
+    if scene.world:
+        scene.world.color = (0.055, 0.065, 0.08)
 
-    # Neutral floor for foot contact and scale judgement.
     bpy.ops.mesh.primitive_plane_add(size=max(5.0, height * 5), location=(center.x, center.y, mins.z))
     floor = bpy.context.object
     floor.name = "ReviewFloor"
@@ -96,9 +95,9 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
     floor.data.materials.append(floor_mat)
 
     target = (center.x, center.y, mins.z + height * 0.52)
-    add_area_light("Key", (center.x + height*1.2, center.y - height*1.8, mins.z + height*1.8), 1800, height*1.2, target)
-    add_area_light("Fill", (center.x - height*1.5, center.y - height*0.8, mins.z + height*1.1), 950, height*1.4, target)
-    add_area_light("Rim", (center.x + height*0.3, center.y + height*1.5, mins.z + height*1.7), 1500, height, target)
+    add_area_light("Key", (center.x + height * 1.2, center.y - height * 1.8, mins.z + height * 1.8), 1800, height * 1.2, target)
+    add_area_light("Fill", (center.x - height * 1.5, center.y - height * 0.8, mins.z + height * 1.1), 950, height * 1.4, target)
+    add_area_light("Rim", (center.x + height * 0.3, center.y + height * 1.5, mins.z + height * 1.7), 1500, height, target)
 
     camera_data = bpy.data.cameras.new("ReviewCamera")
     camera = bpy.data.objects.new("ReviewCamera", camera_data)
@@ -106,13 +105,11 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
     scene.camera = camera
     camera.data.type = "ORTHO"
     camera.data.ortho_scale = max(height * 1.20, width * 2.5, depth * 3.0)
-    camera.data.lens = 55
 
-    # GLB importer maps the character upright in Blender's Z-up scene.
     views = {
-        "front": Vector((center.x, center.y - height*3.5, target[2])),
-        "side": Vector((center.x + height*3.5, center.y, target[2])),
-        "rear": Vector((center.x, center.y + height*3.5, target[2])),
+        "front": Vector((center.x, center.y - height * 3.5, target[2])),
+        "side": Vector((center.x + height * 3.5, center.y, target[2])),
+        "rear": Vector((center.x, center.y + height * 3.5, target[2])),
     }
     for view, position in views.items():
         camera.location = position
@@ -120,27 +117,36 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
         scene.render.filepath = str(out_dir / f"{gender}_{view}.png")
         bpy.ops.render.render(write_still=True)
 
-    armatures = [o for o in imported if o.type == "ARMATURE"]
-    mesh_objects = [o for o in imported if o.type == "MESH"]
-    actions = sorted({a.name for a in bpy.data.actions})
-    materials = sorted({m.name for o in mesh_objects for m in o.data.materials if m})
-    textures = sorted({im.name for m in bpy.data.materials for im in m.texture_slots if False}) if False else []
+    armatures = [obj for obj in imported if obj.type == "ARMATURE"]
+    mesh_objects = [obj for obj in imported if obj.type == "MESH"]
+    actions = sorted(action.name for action in bpy.data.actions)
+    materials = sorted({mat.name for obj in mesh_objects for mat in obj.data.materials if mat})
+    images = sorted({
+        image.name
+        for material in bpy.data.materials
+        if material.use_nodes and material.node_tree
+        for node in material.node_tree.nodes
+        if node.type == "TEX_IMAGE" and node.image
+        for image in [node.image]
+    })
     report = {
         "candidate": gender,
         "source_file": glb.name,
         "blender_version": bpy.app.version_string,
         "mesh_objects": len(mesh_objects),
         "armature_objects": len(armatures),
-        "vertex_count": sum(len(o.data.vertices) for o in mesh_objects),
-        "polygon_count": sum(len(o.data.polygons) for o in mesh_objects),
-        "materials": materials,
+        "vertex_count": sum(len(obj.data.vertices) for obj in mesh_objects),
+        "polygon_count": sum(len(obj.data.polygons) for obj in mesh_objects),
         "material_count": len(materials),
+        "materials": materials,
+        "image_texture_count": len(images),
+        "image_textures": images,
         "action_count": len(actions),
         "action_names": actions,
-        "dimensions_blender_units": [round(float(v), 4) for v in dimensions],
-        "bounds_min": [round(float(v), 4) for v in mins],
-        "bounds_max": [round(float(v), 4) for v in maxs],
-        "renders": [f"{gender}_{v}.png" for v in views],
+        "dimensions_blender_units": [round(float(value), 4) for value in dimensions],
+        "bounds_min": [round(float(value), 4) for value in mins],
+        "bounds_max": [round(float(value), 4) for value in maxs],
+        "renders": [f"{gender}_{view}.png" for view in views],
         "limitations": [
             "Rest-pose render only; animation quality still requires clip playback review.",
             "No Godot import or Android performance validation.",
