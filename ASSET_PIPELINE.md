@@ -87,3 +87,19 @@ Assets are staged as workflow artifacts for review, not silently committed as bi
 - KinemIQ clips have not been imported, retargeted or device-tested.
 - Environment models have not passed Godot import, material review, optimisation or target-device testing.
 - No realistic rigged tactical character or final-quality first-person weapon/arms set has yet been acquired.
+
+
+## Additional free character-generation sources (2026-12-13)
+
+- [Ara 3D Gen / humanoid-maker](https://github.com/Jijjy/humanoid-maker): candidate self-hosted character-generation pipeline. Its README describes MIT-licensed code, MakeHuman-derived CC0-1.0 character data, male/female generation, game-rig export, clothing options and 117 animations. The bundled `scripts/ASSETS_LICENSE.txt` identifies the MakeHuman-derived assets as CC0-1.0 and documents separate CMU motion-capture terms. Generated exports are stated by the project to be commercially usable without attribution. Treat all of this as candidate evidence until the exact pinned source, dependencies and output are inspected. Upstream setup requires Node 20+ and downloads approximately 420 MB of source character data.
+- [Marrow characters](https://marrowrig.com/characters/): free male/female rigged human base bodies and animation exports. The [commercial-use guide](https://marrowrig.com/guides/free-animations-for-commercial-games/) allows use and modification in commercial games but prohibits standalone redistribution of ready-made characters/animations. Human base bodies are described as underwear-clad and must be dressed. Candidate for rig/animation evaluation, not a complete tactical protagonist.
+- [Vinish.Dev rigged people](https://vinish.dev/free-3d-models/people): eight 17-bone GLB people with Idle/Walk/Run and CC BY 4.0 attribution. Includes a male soldier and female civilian models. Potential NPC/technical candidate only; limited skeleton and no matched tactical protagonist pair.
+- [Mint realistic human catalogue](https://mint.gg/free-3d-models/collection/realistic-humans): catalogue pages claim CC0-1.0, but the realistic-character category explicitly describes static meshes without skeletons. Useful as possible base-mesh/visual references, not animation-ready characters.
+
+See `assets/CHARACTER-PIPELINE-RESEARCH.md` for detailed findings, decisions and the proposed evaluation sequence.
+
+## Zero-budget constraint
+
+The current project asset budget is **৳0**. Do not propose paid asset packs, subscriptions, credit-based exports, marketplace purchases or donations as project dependencies. Use only free sources with verified commercial game-use rights. A candidate that fails the visual or technical acceptance gate remains rejected even if free. Leave an asset slot open rather than lowering the art standard.
+
+No new character candidate in this research round was downloaded, hashed, imported, integrated or approved.
