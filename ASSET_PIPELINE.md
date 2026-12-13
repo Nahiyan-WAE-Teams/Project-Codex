@@ -1,6 +1,6 @@
 # PROJECT CODEX — Asset Acquisition Pipeline
 
-**Status:** A Poly Haven resolver now reads the official asset and file APIs, downloads an explicitly selected GLTF variant, verifies publisher-provided size/MD5, calculates SHA-256 from the downloaded bytes, generates a pinned manifest, and passes the cached bytes through the existing safe extractor. The first live acquisition run is pending.
+**Status:** The Poly Haven resolver and dependency-complete acquisition flow have passed live GitHub Actions. The first three environment models are staged in a review artifact. Character, animation and weapon candidates are now documented separately; no files from that batch have been downloaded or approved.
 
 ## Licence policy
 
@@ -16,7 +16,7 @@ The first pipeline accepts CC0-1.0 only. Each entry requires an exact HTTPS down
 
 ## First curated shortlist
 
-See [assets/CANDIDATES.md](assets/CANDIDATES.md). These are research candidates, not approved downloads. Each candidate still needs exact API file selection, SHA-256 pinning, archive inspection, mobile suitability review and import testing before it can enter the manifest.
+See [assets/CANDIDATES.md](assets/CANDIDATES.md) for industrial/environment assets and [assets/CANDIDATES-CHARACTERS-WEAPONS.md](assets/CANDIDATES-CHARACTERS-WEAPONS.md) for character, animation and weapon candidates. Candidate status is not approval. Each item needs exact archive retrieval, licence-file inspection, SHA-256 pinning, archive inspection, mobile suitability review and Godot import testing before it can enter the production manifest.
 
 ## Workflow
 
@@ -57,7 +57,7 @@ Assets are staged as a downloadable workflow artifact, not silently committed as
 - Manifest exists and is intentionally empty pending checksum-pinned entries.
 - Downloader implements checksum verification and safe extraction.
 - CI and asset workflow validation have passed on the current blueprint branch.
-- First live asset batch completed: Modular Industrial Pipes 01, Barrel 02 and Barrel 03.
+- First live asset batch completed: Modular Industrial Pipes 01, Barrel 02 and Barrel 03. Dependency-complete batch artifact: [project-codex-polyhaven-batch-9](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119383311), expires 2026-12-27.
 - Initial validation caught missing external GLTF buffers; the resolver was extended to package dependencies and the subsequent run passed complete-model validation.
-- GitHub artifact: [project-codex-polyhaven-batch-8](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119372272), expires 2026-12-27.
-- Godot import, material review, collision setup, optimisation and target-device performance remain untested.
+- Character/animation/weapon shortlist documented. Quaternius download links are not exposed as stable direct file URLs in the current workflow, so no guessed URL or checksum was added. Exact archive retrieval and licensing-file inspection remain pending.
+- Godot import, material review, collision setup, rig retargeting, optimisation and target-device performance remain untested.
