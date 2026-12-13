@@ -18,7 +18,8 @@ This file records approved project decisions. Proposed ideas are not approved de
 | D-010 | Prefer open-source/CC0 assets after checking the actual licence and recording provenance. | Approved |
 | D-011 | Use GitHub Actions CI for development validation and automated tests on pushes and pull requests. | Approved |
 | D-012 | Do not build/export APK or AAB packages during development; defer Android packaging to a separate, manually authorised final release gate. | Approved |
-| D-013 | Use a manifest-driven GitHub Actions asset pipeline; initially stage only individually verified CC0-1.0 assets with pinned SHA-256 and provenance records. | Approved |
+| D-013 | Use a manifest-driven GitHub Actions asset pipeline with individually verified licences, pinned SHA-256 and provenance records. | Approved |
+| D-014 | At new-campaign start, player chooses a realistic male or female protagonist; both have identical gameplay and campaign access. | Approved |
 
 ## Provisional technical choices
 
@@ -55,3 +56,15 @@ Asset licensing prioritises commercial release safety from the beginning. Prefer
 Each asset requires verified commercial use, redistribution, modification and attribution status, exact source/licence evidence, SHA-256, archive/dependency inspection, visual/technical inspection, Godot import, integration and Android-device acceptance as applicable. Status must distinguish discovery, acquisition, inspection, import, integration and device acceptance.
 
 Reference: ASSET_QUALITY_STANDARD.md and ASSET_PIPELINE.md.
+
+
+## Decision D-014 — Selectable male or female protagonist
+
+- **Date:** 2026-12-13
+- **Status:** Approved
+- **Context:** The player should choose the playable human character identity rather than being forced into one fixed protagonist presentation.
+- **Decision:** New campaigns offer a realistic male or female protagonist selection. Both options share identical gameplay statistics, hitbox/hurtbox rules, equipment capacity, mission access, objectives and progression.
+- **Persistence:** Store a stable character ID in campaign save data. Keep it consistent across saves, checkpoints, mission transitions and cinematics. Initial scope locks selection for the duration of a campaign.
+- **Asset requirements:** Each option needs a compatible realistic full-body model, first-person arms/hands/viewmodel, skeleton/animation mapping, equipment fit and optional voice/dialogue presentation. Do not assume one model can simply be scaled or reshaped into the other.
+- **Trade-offs:** Additional character models, first-person arms, rigging, equipment fitting, animation QA and voice/dialogue coverage increase asset and QA workload. Shared animation contracts and data-driven identity definitions limit duplicated gameplay logic.
+- **Validation:** Both variants must pass the same movement, weapon, reload, climb, injury, interaction, vehicle, save/load and cinematic tests. No implementation or runtime test has been performed yet.
