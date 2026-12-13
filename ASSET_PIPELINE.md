@@ -57,5 +57,7 @@ Assets are staged as a downloadable workflow artifact, not silently committed as
 - Manifest exists and is intentionally empty pending checksum-pinned entries.
 - Downloader implements checksum verification and safe extraction.
 - CI and asset workflow validation have passed on the current blueprint branch.
-- The Poly Haven live resolver and first real download are awaiting the first workflow run.
-- Godot import and target-device performance remain untested.
+- First live asset batch completed: Modular Industrial Pipes 01, Barrel 02 and Barrel 03.
+- Initial validation caught missing external GLTF buffers; the resolver was extended to package dependencies and the subsequent run passed complete-model validation.
+- GitHub artifact: [project-codex-polyhaven-batch-8](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119372272), expires 2026-12-27.
+- Godot import, material review, collision setup, optimisation and target-device performance remain untested.
