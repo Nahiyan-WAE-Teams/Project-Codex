@@ -109,3 +109,34 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
 - Neither candidate was downloaded or added to assets/manifest.json. No hashes were invented.
 - Character model and firearm model archives remain open acquisition tasks.
 - No Godot import, retargeting, or target-device tests have been completed.
+
+
+## 2026-12-13 — Strict realistic and commercial-safe asset policy
+
+**Status:** Implemented in repository documentation, manifest validation and the GitHub asset workflow. Existing asset workflow and CI both passed after the complete policy update.
+
+### Changes
+- Added ASSET_QUALITY_STANDARD.md defining the mandatory realistic art direction across all asset categories.
+- Updated AGENTS.md with global visual exclusions, commercial-safe licence rules and evidence-based asset acceptance stages.
+- Expanded the asset manifest allowlist from CC0-only to CC0-1.0, CC BY 4.0, MIT, Apache-2.0, BSD-2-Clause and BSD-3-Clause.
+- Updated scripts/assets/fetch_assets.py to fail closed unless each asset explicitly records commercial use, redistribution permission, modification permission and attribution requirements. Required attribution text is mandatory when attribution applies.
+- Updated the Poly Haven resolver to emit the new permission metadata and accepted licence policy.
+- Updated ASSET_PIPELINE.md, CI.md, the character/weapon shortlist and environment candidate shortlist.
+- Updated PR #1 description to reflect the new policy and global visual standard.
+
+### Research findings
+- Mint's Army Soldier in Desert Camouflage is realistic and CC0-1.0, 19,266 triangles, 2.3 MB GLB with three embedded textures. Its page explicitly confirms it is static/unrigged with no skeleton, weights or animations. It is a visual/rigging-base candidate only, not a production-ready animated character.
+- Mint's Attack Helicopter is realistic and CC0-1.0, 19,600 triangles, 2 MB GLB, but is a static mesh. Rotor/flight animation would need to be authored.
+- Mint's realistic military props, vehicle, helicopter and soldier catalogues are useful discovery sources, but each exact model requires individual visual, licence and technical inspection.
+- Vinish's rigged soldier source is CC BY 4.0 and provides a 17-bone skeleton with idle/walk/run, but its sci-fi appearance does not meet the grounded military art direction without substantial redesign.
+
+### Verification
+- Asset workflow run 49121185228 completed successfully. All nine steps passed, including committed manifest validation, asset extraction, Poly Haven resolution, generated-manifest validation, Poly Haven extraction and artifact upload.
+- Artifact: project-codex-asset-batch-15, 7,725,590 bytes; SHA-256 7c677a9c6787ef6c1e8f87eaaeb3a1d37343caef7565c3a4f56a8545c53b8817; expires 2026-12-27.
+- Repository CI run 49121293578 completed successfully.
+- No newly researched Mint character/vehicle binary was downloaded. No new asset checksum was generated.
+- No asset has yet passed Godot import, animation retargeting, integration or target Android device acceptance.
+- No APK was built.
+
+### Known limitation
+The public repository is currently public. The strict intake policy blocks known non-commercial and unapproved terms, but future non-CC0 files must be staged privately where required by their redistribution terms. Licence metadata is a diligence record, not a legal warranty.
