@@ -40,7 +40,27 @@ Godot Android editor support and export behaviour are version-dependent. The exa
 ### Game implementation status
 No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, vehicle or environment gameplay system is implemented or verified by this documentation commit.
 
-## 2026-12-13 — GitHub CI baseline\n\n**Status:** CI workflow and repository validation added on branch `docs/project-blueprint`; execution on GitHub Actions has not yet been observed. No Godot project exists yet, so the Godot validation job is intentionally conditional and will remain skipped until `project.godot` is committed.\n\n### Changes\n- Added `.github/workflows/ci.yml` for push, pull-request and manual validation.\n- Added `scripts/ci/validate_repository.py` for required-document and phase-plan checks.\n- Added `CI.md` documenting CI policy, test growth and the final-release boundary.\n- Added a pinned Godot-version requirement at `.ci/godot-version.txt` once Phase 00 selects the engine version.\n- Updated roadmap, architecture and Phase 00 requirements to use CI during development and defer Android packaging.\n\n### Build restriction\n- No APK/AAB export, Android build artifact upload or release publishing is present in the development workflow.\n- Final Android packaging requires a separate, manually authorised release workflow after all 20 missions, integrated systems, optimisation and device acceptance tests pass.\n\n### Verification\n- Repository files and workflow configuration were reviewed before commit.\n- The first GitHub Actions run failed during initial workflow validation. The conditional Godot check was revised so project detection occurs in a step and engine setup is skipped when no project.godot exists. A successful run of the revised workflow is still pending; do not mark CI as verified.\n- Godot headless validation is pending creation of `project.godot` and selection of the exact Godot version.\n\n## Entry template
+## 2026-12-13 — GitHub CI baseline
+
+**Status:** CI workflow and repository validation added on branch `docs/project-blueprint`; execution on GitHub Actions has not yet been observed. No Godot project exists yet, so the Godot validation job is intentionally conditional and will remain skipped until `project.godot` is committed.
+
+### Changes
+- Added `.github/workflows/ci.yml` for push, pull-request and manual validation.
+- Added `scripts/ci/validate_repository.py` for required-document and phase-plan checks.
+- Added `CI.md` documenting CI policy, test growth and the final-release boundary.
+- Added a pinned Godot-version requirement at `.ci/godot-version.txt` once Phase 00 selects the engine version.
+- Updated roadmap, architecture and Phase 00 requirements to use CI during development and defer Android packaging.
+
+### Build restriction
+- No APK/AAB export, Android build artifact upload or release publishing is present in the development workflow.
+- Final Android packaging requires a separate, manually authorised release workflow after all 20 missions, integrated systems, optimisation and device acceptance tests pass.
+
+### Verification
+- Repository files and workflow configuration were reviewed before commit.
+- The first GitHub Actions run failed during initial workflow validation. The conditional Godot check was revised so project detection occurs in a step and engine setup is skipped when no project.godot exists. A successful run of the revised workflow is still pending; do not mark CI as verified.
+- Godot headless validation is pending creation of `project.godot` and selection of the exact Godot version.
+
+## Entry template
 
 ### YYYY-MM-DD — Short task name
 - **Status:**
@@ -51,3 +71,25 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
 - **Results/evidence:**
 - **Known limitations:**
 - **Next approved action:**
+
+## 2026-12-13 — Asset acquisition pipeline
+
+**Status:** Implemented on docs/project-blueprint; remote asset retrieval and GitHub Actions execution are pending verification.
+
+### Changes
+- Added assets/manifest.json with a CC0-1.0-only policy; no assets have been selected yet.
+- Added scripts/assets/fetch_assets.py for pinned SHA-256 downloads, HTTPS host allowlists, size limits and safe ZIP extraction.
+- Added .github/workflows/assets.yml for manual or manifest-change asset staging.
+- Added ASSET_PIPELINE.md with source, licence, storage and import policy.
+- Updated ordinary CI to validate the asset manifest without downloading anything.
+
+### Restrictions
+- No blanket scraping or automatic catalogue mirroring.
+- Quaternius QAL, CC-BY, GPL and unclear licences are not accepted by this first pipeline.
+- Downloaded assets are uploaded as a 14-day workflow artifact, not silently committed as binary files.
+- No APK/AAB export or Android packaging was added.
+
+### Verification
+- Manifest and workflow configuration have been committed.
+- A real remote asset download and successful GitHub Actions run have not yet been observed.
+- The manifest is empty, so no game assets have been downloaded.
