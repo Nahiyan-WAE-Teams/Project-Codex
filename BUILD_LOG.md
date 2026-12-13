@@ -140,3 +140,15 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
 
 ### Known limitation
 The public repository is currently public. The strict intake policy blocks known non-commercial and unapproved terms, but future non-CC0 files must be staged privately where required by their redistribution terms. Licence metadata is a diligence record, not a legal warranty.
+
+
+## 2026-12-13 — Selectable protagonist identity
+
+**Status:** Design and architecture requirements recorded; not implemented.
+
+- Approved male/female protagonist selection at new-campaign start.
+- Both choices have identical gameplay attributes, collision/hitbox rules, equipment capacity, campaign missions, objectives and progression.
+- Campaign save persists a stable selected-character ID across checkpoints, reloads and mission transitions.
+- Each option requires realistic full-body and first-person arms/hands assets, compatible animation mapping and correctly fitted equipment.
+- Voice/dialogue presentation may vary where authored, without changing mission information or gameplay advantages.
+- No character models have been acquired or integrated specifically for this feature. No selection UI, save logic or runtime behaviour has been implemented or tested.
