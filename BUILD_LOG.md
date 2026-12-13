@@ -152,3 +152,22 @@ The public repository is currently public. The strict intake policy blocks known
 - Each option requires realistic full-body and first-person arms/hands assets, compatible animation mapping and correctly fitted equipment.
 - Voice/dialogue presentation may vary where authored, without changing mission information or gameplay advantages.
 - No character models have been acquired or integrated specifically for this feature. No selection UI, save logic or runtime behaviour has been implemented or tested.
+
+## 2026-12-13 — Matched male/female protagonist asset research
+
+**Status:** Research completed; no qualifying pair acquired or approved.
+
+### Research
+- Inspected the public listing for [gamedesignsxdx Realistic Human Characters](https://gamedesignsxdx.itch.io/realistic-human-characters): matched male/female rigged models, six GLB variants, 53-joint skin, no animation clips, approximately 96,708–154,660 triangles per full variant, civilian clothing, $24.99 minimum. The listing refers to a bundled licence but does not expose its complete commercial terms in the public description. Not purchased or downloaded; no licence approval or hash.
+- Inspected [DevallAssets Diverse Rigged Character Pack Vol. 1](https://devallassets.itch.io/diverse-rigged-character-pack-vol-1-9-game-ready-humans): paid $19.99 CC0 claim, nine male/female GLB/Blend characters, 53-bone rigs, embedded PBR textures, 15K–22K vertices. Civilian clothing; actual appearance still needs inspection. Not purchased/downloaded; no hash.
+- Inspected [akuyzer Rigged Characters Sampler](https://akuyzer.itch.io/rigged-characters-sampler-free): free male-only sampler, PBR GLB/FBX, skeleton and skin weights, game-use permission with raw-file redistribution prohibited. No female counterpart in the pack. AI-assisted disclosure. Not downloaded.
+- Inspected EvonX free CC0 rigged characters: 24-bone skeleton and 12 clips, but explicitly mannequin-style segmented rigid skinning. Rejected for playable protagonists because it fails the realistic-human art standard.
+- Inspected Grab3D CC0 male base mesh listing: high-detail 262K-triangle model with separate rigged version and walk/run, but no compatible female pair verified; substantial mobile optimisation required.
+
+### Decision
+- No candidate currently passes all required gates: matched male/female realism, tactical presentation, compatible rigging/deformation, first-person arms/hands, Android suitability and verified commercial rights.
+- Do not buy paid packs without explicit budget approval. Do not assume marketplace licence labels or search snippets prove rights.
+- Added detailed protagonist selection and asset requirements to CHARACTER_SELECTION_SPEC.md.
+- Added the research table and rejection rationale to assets/CANDIDATES-CHARACTERS-WEAPONS.md.
+- The feature remains design-approved but not implemented. No character binaries were downloaded; no hashes generated; no Godot import or Android test performed.
+- No APK was built.
