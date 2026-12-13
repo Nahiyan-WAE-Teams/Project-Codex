@@ -46,14 +46,14 @@ jobs:
           run-id: ${{ github.event.inputs.source_run_id || '49122742936' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Render front, side and rear inspection views
+      - name: Render rest poses and rifle animation snapshots
         env:
           PYTHONPATH: /usr/lib/python3/dist-packages
         run: |
           mkdir -p review_output
           blender --background --factory-startup --python scripts/assets/render_character_review.py -- candidate_bundle/operative_female_candidate.glb candidate_bundle/operative_male_candidate.glb review_output
 
-      - name: Build visual review montage
+      - name: Build visual review montages
         run: |
           montage \
             review_output/female_front.png review_output/female_side.png review_output/female_rear.png \
@@ -61,6 +61,12 @@ jobs:
             -set label '%f' -font DejaVu-Sans -pointsize 16 \
             -geometry 600x800+8+8 -tile 3x2 \
             review_output/character_pair_review_montage.jpg
+          montage \
+            review_output/female_rifle_idle.png review_output/female_rifle_aim.png review_output/female_rifle_reload.png \
+            review_output/male_rifle_idle.png review_output/male_rifle_aim.png review_output/male_rifle_reload.png \
+            -set label '%f' -font DejaVu-Sans -pointsize 16 \
+            -geometry 600x800+8+8 -tile 3x2 \
+            review_output/rifle_animation_pose_montage.jpg
 
       - name: Upload visual review
         uses: actions/upload-artifact@v4
