@@ -1,6 +1,6 @@
 # PROJECT CODEX — Asset Acquisition Pipeline
 
-**Status:** The Poly Haven resolver and dependency-complete acquisition flow have passed live GitHub Actions. The first three environment models are staged in a review artifact. Character, animation and weapon candidates are now documented separately; no files from that batch have been downloaded or approved.
+**Status:** The Poly Haven resolver and dependency-complete acquisition flow have passed live GitHub Actions. The first three environment models and the first CC0 humanoid animation pack are staged in a review artifact. No asset has yet passed Godot import, retargeting or target-device acceptance.
 
 ## Licence policy
 
@@ -13,10 +13,11 @@ The first pipeline accepts CC0-1.0 only. Each entry requires an exact HTTPS down
 - [ambientCG](https://ambientcg.com): downloadable assets are CC0. Verify each asset page and preserve source metadata.
 - [Quaternius](https://quaternius.com): use only packs whose individual page explicitly identifies CC0.
 - OpenGameArt: licence varies by submission; review each item individually.
+- [KinemIQ Free Game Animations](https://huggingface.co/datasets/Kinemiq/free-game-animations): the selected 35-clip GLB archive is labelled CC0-1.0 and includes a bundled README licence statement. Do not use the separate mixed-licence 460-clip library as though it were all CC0.
 
 ## First curated shortlist
 
-See [assets/CANDIDATES.md](assets/CANDIDATES.md) for industrial/environment assets and [assets/CANDIDATES-CHARACTERS-WEAPONS.md](assets/CANDIDATES-CHARACTERS-WEAPONS.md) for character, animation and weapon candidates. Candidate status is not approval. Each item needs exact archive retrieval, licence-file inspection, SHA-256 pinning, archive inspection, mobile suitability review and Godot import testing before it can enter the production manifest.
+See [assets/CANDIDATES.md](assets/CANDIDATES.md) for industrial/environment assets and [assets/CANDIDATES-CHARACTERS-WEAPONS.md](assets/CANDIDATES-CHARACTERS-WEAPONS.md) for character, animation and weapon candidates. Candidate status is not approval. Each item needs exact archive retrieval, licence-file inspection, SHA-256 pinning, archive inspection, mobile suitability review and Godot import testing before it can enter the production asset set.
 
 ## Workflow
 
@@ -24,18 +25,18 @@ See [assets/CANDIDATES.md](assets/CANDIDATES.md) for industrial/environment asse
 2. Obtain its exact downloadable file URL and publisher metadata.
 3. In a trusted review environment, download once, calculate SHA-256, inspect archive contents and confirm the included licence evidence.
 4. Add the pinned entry to assets/manifest.json.
-5. Add the exact Poly Haven asset ID and requested file format to `assets/polyhaven-selection.json`.
-6. GitHub Actions resolves the asset against the live catalogue and file API, checks the model type, downloads the exact selected file, verifies the publisher-reported byte size and MD5 when supplied, and calculates SHA-256 from the actual bytes.
+5. Add the exact Poly Haven asset ID and requested file format to assets/polyhaven-selection.json.
+6. GitHub Actions resolves Poly Haven selections against the live catalogue and file API, checks the model type, downloads the exact selected file, verifies the publisher-reported byte size and MD5 when supplied, and calculates SHA-256 from the actual bytes.
 7. The resolver writes a generated checksum-pinned manifest and resolution report into the workflow staging directory. The generated manifest is an artifact for review; it does not silently rewrite the committed manifest.
-8. The existing downloader validates the generated manifest, reuses the already-downloaded archive only after independently verifying SHA-256, safely extracts ZIPs, and writes provenance records.
+8. The existing downloader validates the committed and generated manifests, reuses only cached archives whose SHA-256 matches, safely extracts ZIPs, and writes provenance records.
 9. The workflow uploads the assets, generated manifest and resolution report as a 14-day artifact for review and deliberate import into Godot.
 
 The Poly Haven API's file metadata hash is not a substitute for the pipeline's required SHA-256 digest. Do not put an unverified or guessed digest into the manifest.
 
 ## Safety
 
-- HTTPS only; every download redirect hop must remain on the explicit Poly Haven API/download host allowlist.
-- CC0-1.0 only; SHA-256 required; no floating latest URLs.
+- HTTPS only; every download redirect hop must remain on an explicit source host allowlist.
+- CC0-1.0 only; SHA-256 required; no floating latest URLs without a pinned content digest.
 - Download and extraction size limits.
 - ZIP path traversal, symlink and suspicious compression-ratio checks.
 - Existing output destinations are never overwritten.
@@ -54,10 +55,12 @@ Assets are staged as a downloadable workflow artifact, not silently committed as
 
 ## Status
 
-- Manifest exists and is intentionally empty pending checksum-pinned entries.
+- Manifest contains one checksum-pinned CC0 animation archive.
 - Downloader implements checksum verification and safe extraction.
-- CI and asset workflow validation have passed on the current blueprint branch.
-- First live asset batch completed: Modular Industrial Pipes 01, Barrel 02 and Barrel 03. Dependency-complete batch artifact: [project-codex-polyhaven-batch-9](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119383311), expires 2026-12-27.
-- Initial validation caught missing external GLTF buffers; the resolver was extended to package dependencies and the subsequent run passed complete-model validation.
-- Character/animation/weapon shortlist documented. Quaternius download links are not exposed as stable direct file URLs in the current workflow, so no guessed URL or checksum was added. Exact archive retrieval and licensing-file inspection remain pending.
+- Normal CI validates the manifest without downloading assets.
+- Successful combined asset workflow: [run 49119848284](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119848284).
+- Review artifact: project-codex-asset-batch-12, 7,725,203 bytes, expires 2026-12-27.
+- KinemIQ archive downloaded and checksum-verified; bundled CC0 README and 35 GLB animation clips inspected.
+- First environment batch contains Modular Industrial Pipes 01, Barrel 02 and Barrel 03. Dependency-complete extraction was verified in earlier successful asset runs.
+- Character/animation/weapon shortlist documented. A first animation pack is now acquired for import evaluation; character model and firearm/first-person animation acquisition remain open.
 - Godot import, material review, collision setup, rig retargeting, optimisation and target-device performance remain untested.
