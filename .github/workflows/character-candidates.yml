@@ -8,6 +8,7 @@ on:
       - ".github/workflows/character-candidates.yml"
       - "assets/character-generation/**"
       - "scripts/assets/validate_character_glb.py"
+      - "scripts/assets/validate_character_params.py"
   workflow_dispatch:
     inputs:
       detail:
@@ -48,6 +49,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Validate matched male/female character settings
+        run: python scripts/assets/validate_character_params.py
 
       - name: Checkout pinned Ara generator source
         uses: actions/checkout@v4
