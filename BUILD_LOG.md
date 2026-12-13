@@ -219,3 +219,9 @@ The public repository is currently public. The strict intake policy blocks known
 - Even after structural validation, the pair remains unapproved until face/anatomy quality, tactical clothing fit, animation/weapon hand contact, first-person arms, Godot import, LODs and Android performance are reviewed.
 - No new character binary is currently recorded as acquired or production-approved.
 - No APK/AAB was built.
+
+
+### Follow-up hardening
+- Added `scripts/assets/validate_character_params.py` and wired it into the generation workflow before model export. It verifies male/female generator gender values and requires shared age, tactical outfit, boots, vest/helmet/belt, rifle, game rig and animation settings.
+- Extended artifact provenance to record the exact MakeHuman Git revision and SHA-256 checksums of downloaded ZIP inputs, rather than relying only on the Ara source pin.
+- These checks improve reproducibility and configuration parity; they do not replace visual or in-engine acceptance.
