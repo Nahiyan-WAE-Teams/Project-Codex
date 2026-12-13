@@ -251,7 +251,9 @@ def main():
                     temporary.cleanup()
             record = {key: item.get(key) for key in (
                 "id", "name", "category", "author", "source_page",
-                "license_id", "license_url", "sha256"
+                "license_id", "license_url", "sha256", "polyhaven_asset_id",
+                "polyhaven_file_variant", "polyhaven_file_size", "polyhaven_md5",
+                "polyhaven_dependencies"
             )}
             (destination / "ASSET_SOURCE.json").write_text(
                 json.dumps(record, indent=2) + "\n", encoding="utf-8"
