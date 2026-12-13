@@ -1,0 +1,122 @@
+name: PROJECT CODEX Character Candidate Generation
+
+on:
+  push:
+    branches:
+      - docs/free-character-pipeline
+    paths:
+      - ".github/workflows/character-candidates.yml"
+      - "assets/character-generation/**"
+      - "scripts/assets/validate_character_glb.py"
+  workflow_dispatch:
+    inputs:
+      detail:
+        description: Character mesh detail level
+        required: true
+        type: choice
+        options:
+          - medium
+          - high
+        default: high
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-codex-character-candidates
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate and structurally validate male/female candidates
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ARA_REPOSITORY: olatunde85/3d-gen
+      ARA_COMMIT: c89f63078333b91d98b051aeebdf931015e0b374
+      CHARACTER_DETAIL: ${{ inputs.detail || 'high' }}
+    steps:
+      - name: Checkout PROJECT CODEX
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: tools/ara/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Checkout pinned Ara generator source
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ARA_REPOSITORY }}
+          ref: ${{ env.ARA_COMMIT }}
+          path: tools/ara
+          fetch-depth: 1
+
+      - name: Verify pinned source revision
+        working-directory: tools/ara
+        run: |
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$ARA_COMMIT"
+          printf 'Ara source: https://github.com/%s/commit/%s\n' "$ARA_REPOSITORY" "$ARA_COMMIT" > "$GITHUB_WORKSPACE/out-provenance.txt"
+
+      - name: Install generator dependencies
+        working-directory: tools/ara
+        run: npm ci
+
+      - name: Build CC0 MakeHuman character library
+        working-directory: tools/ara
+        run: npx tsx scripts/setup-assets.ts
+
+      - name: Export male and female tactical character candidates
+        working-directory: tools/ara
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          npx tsx scripts/export-cli.ts \
+            --params "$GITHUB_WORKSPACE/assets/character-generation/operative_male.params.json" \
+            --detail "$CHARACTER_DETAIL" --formats glb \
+            --out "$GITHUB_WORKSPACE/out"
+          npx tsx scripts/export-cli.ts \
+            --params "$GITHUB_WORKSPACE/assets/character-generation/operative_female.params.json" \
+            --detail "$CHARACTER_DETAIL" --formats glb \
+            --out "$GITHUB_WORKSPACE/out"
+
+      - name: Retain source licence evidence and provenance
+        working-directory: tools/ara
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out/provenance"
+          cp LICENSE "$GITHUB_WORKSPACE/out/provenance/ARA-CODE-LICENSE.txt"
+          cp scripts/ASSETS_LICENSE.txt "$GITHUB_WORKSPACE/out/provenance/ARA-ASSETS-LICENSE.txt"
+          cp "$GITHUB_WORKSPACE/out-provenance.txt" "$GITHUB_WORKSPACE/out/provenance/SOURCE.txt"
+          cat > "$GITHUB_WORKSPACE/out/provenance/GENERATION.txt" <<EOF
+          PROJECT CODEX character candidate generation
+          Generator: Ara 3D Gen
+          Source: https://github.com/$ARA_REPOSITORY
+          Pinned commit: $ARA_COMMIT
+          Detail: $CHARACTER_DETAIL
+          Parameter files:
+            assets/character-generation/operative_male.params.json
+            assets/character-generation/operative_female.params.json
+          Motion-capture acknowledgement where applicable:
+          The data used in this project was obtained from mocap.cs.cmu.edu.
+          The database was created with funding from NSF EIA-0196217.
+          These files are unapproved candidates until visual, rig, animation,
+          Godot import and Android performance gates are completed.
+          EOF
+
+      - name: Validate GLB structure
+        run: python scripts/assets/validate_character_glb.py out
+
+      - name: Upload candidate models and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-codex-character-candidates-${{ github.run_number }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
