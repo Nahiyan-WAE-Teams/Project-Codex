@@ -93,6 +93,13 @@ Owns authoritative state for mission objectives, alarms, doors, power circuits, 
 ### Player layer
 Owns player movement, camera, interaction and equipment state. Does not own enemy AI, mission progression or tablet intelligence.
 
+### Playable character identity and selection
+Owns the selected protagonist identity for a campaign. A small data definition identifies the male or female visual/voice presentation and references the corresponding full-body model, first-person arms/viewmodel, compatible skeleton/animation mapping and equipment fit data. Gameplay attributes are shared and must not be duplicated or independently tuned by character variant.
+
+Persist the selected character ID in versioned campaign save data. Resolve the identity before loading the player scene so the correct body, arms, voice presentation and equipment are instantiated consistently. Mission systems consume a stable player interface and must not branch gameplay rules on character gender.
+
+Both variants must satisfy the same animation contract. If skeletons differ, use explicit retargeting/mapping resources and automated validation rather than assuming bone-name compatibility. Full-body animation and first-person viewmodel animation must remain synchronised for weapon state transitions.
+
 ### Combat layer
 Owns weapon state, firing, hit detection, damage application and impact response. Damage receivers expose a stable interface and do not depend on UI.
 
@@ -150,6 +157,19 @@ Fields should include:
 - Last update timestamp.
 - Expiry/staleness policy.
 - Optional descriptive metadata.
+
+### Player character definition
+Fields should include:
+- Stable character ID (for example, player_male / player_female).
+- Display name and selection/preview presentation references.
+- Full-body model and material references.
+- First-person arms/hands and viewmodel compatibility references.
+- Skeleton/retarget profile and animation-set mapping.
+- Voice/dialogue presentation references where authored.
+- Equipment fit/variant mapping.
+- Shared gameplay profile reference. Character definitions must not introduce gender-specific gameplay stats.
+
+The campaign save stores the selected stable character ID, not raw scene-node references.
 
 ### Mission definition
 Fields should include:
