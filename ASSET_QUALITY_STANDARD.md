@@ -23,7 +23,7 @@ Characters/civilians; clothing and tactical gear; weapons/attachments; vehicles/
 
 ## Category-specific gates
 
-- **Humans:** believable anatomy and proportions, credible faces/hands, clothing/equipment fit, proper skeleton, skin weights, finger bones where needed, animation deformation and LODs.
+- **Humans:** believable anatomy and proportions, credible faces/hands, clothing/equipment fit, proper skeleton, skin weights, finger bones where needed, animation deformation and LODs. PROJECT CODEX requires both male and female playable protagonist variants. Both must meet the same realism and technical bar, support the same equipment/animation contract, and receive equal visual quality. Do not use a single generic body with superficial texture changes as a substitute for two credible human character models.
 - **Weapons:** credible scale and mechanism silhouette, material separation, attachment interfaces, first-person compatibility, correct pivot/orientation and animation track inspection.
 - **Vehicles/aircraft:** credible proportions and mechanical detail, wheel/rotor interfaces, collision strategy, interior/exterior needs and animation hooks.
 - **Environments/props:** real-world scale, modular fit, clean UVs, correct normals, plausible material response, collision proxies and reusable variants.
