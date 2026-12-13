@@ -28,8 +28,14 @@ As systems are implemented, add deterministic unit tests and scene/integration t
 
 - Workflow: .github/workflows/ci.yml
 - Structural validator: scripts/ci/validate_repository.py
+- Asset manifest validator: scripts/assets/fetch_assets.py --validate-only
+- Asset acquisition workflow: .github/workflows/assets.yml
 - Godot version pin (created during Phase 00): .ci/godot-version.txt
 - Test runner convention: tests/run_tests.gd
+
+## Asset acquisition
+
+The separate workflow .github/workflows/assets.yml downloads only individually approved CC0-1.0 entries listed in assets/manifest.json. It requires pinned SHA-256 hashes, HTTPS URLs, explicit host allowlists and source/licence evidence. It safely stages files as a 14-day workflow artifact; it does not commit binaries to Git. The ordinary CI workflow validates the manifest only and never downloads assets.
 
 ## Security and permissions
 
