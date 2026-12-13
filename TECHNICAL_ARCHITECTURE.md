@@ -313,7 +313,7 @@ Use official documentation as the primary reference and check version-specific p
 - Godot system requirements: https://docs.godotengine.org/en/latest/about/system_requirements.html
 - Godot renderer overview: https://docs.godotengine.org/en/latest/tutorials/rendering/renderers.html
 - Godot project export: https://docs.godotengine.org/en/latest/tutorials/export/exporting_projects.html
-- Godot Android build/export details: https://docs.godotengine.org/en/stable/tutorials/export/ ಅನು
+- Godot Android build/export details: https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html
 
 If a referenced URL changes or is invalid, find the current official equivalent and update this list. Do not treat documentation as proof that the installed device workflow has passed.
 
