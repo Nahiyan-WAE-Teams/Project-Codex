@@ -68,3 +68,9 @@ Reference: ASSET_QUALITY_STANDARD.md and ASSET_PIPELINE.md.
 - **Asset requirements:** Each option needs a compatible realistic full-body model, first-person arms/hands/viewmodel, skeleton/animation mapping, equipment fit and optional voice/dialogue presentation. Do not assume one model can simply be scaled or reshaped into the other.
 - **Trade-offs:** Additional character models, first-person arms, rigging, equipment fitting, animation QA and voice/dialogue coverage increase asset and QA workload. Shared animation contracts and data-driven identity definitions limit duplicated gameplay logic.
 - **Validation:** Both variants must pass the same movement, weapon, reload, climb, injury, interaction, vehicle, save/load and cinematic tests. No implementation or runtime test has been performed yet.
+
+## D-014 implementation specification — matched protagonist asset parity
+
+Both selectable protagonist models must meet the same realistic art-quality threshold and support equivalent gameplay and animation coverage. Required components include third-person body, first-person arms/hands, compatible skeleton/retarget profiles, fitted tactical gear, PBR materials and Android LODs. The identity selection is saved by stable character ID and cannot alter gameplay stats, hitboxes, equipment capacity, mission access or progression. See CHARACTER_SELECTION_SPEC.md.
+
+Research has not yet identified a fully qualifying pair. The closest candidates have material blockers: one paid pair has civilian outfits and unverified full licence terms; a CC0 pack has civilian outfits and requires direct visual review. No purchase or download is authorised by this design decision.
