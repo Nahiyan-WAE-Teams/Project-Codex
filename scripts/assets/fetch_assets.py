@@ -76,6 +76,18 @@ def validate_manifest(data):
                 raise AssetError(item["id"] + ": invalid " + key)
     return assets
 
+class AllowlistRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, hosts):
+        super().__init__()
+        self.hosts = hosts
+
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        parsed = urllib.parse.urlparse(new_url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.hostname.lower() not in self.hosts:
+            raise AssetError("Redirect target is not an allowlisted HTTPS host: " + new_url)
+        return super().redirect_request(request, response, code, message, headers, new_url)
+
+
 def download(item, target):
     allowed = {str(host).lower().strip() for host in item["allowed_hosts"]}
     request = urllib.request.Request(item["source_url"], headers={
@@ -86,7 +98,8 @@ def download(item, target):
     total = 0
     limit = item.get("max_download_bytes", MAX_DOWNLOAD)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(request, timeout=60) as response:
+    opener = urllib.request.build_opener(AllowlistRedirect(allowed))
+    with opener.open(request, timeout=60) as response:
         final = urllib.parse.urlparse(response.geturl())
         if final.scheme != "https" or not final.hostname or final.hostname.lower() not in allowed:
             raise AssetError(item["id"] + ": redirected host is not allowlisted")
