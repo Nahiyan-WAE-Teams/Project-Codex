@@ -15,7 +15,7 @@ This file records approved project decisions. Proposed ideas are not approved de
 | D-007 | Support characters communicate remotely only; they never accompany the protagonist physically. | Approved |
 | D-008 | Protagonist carries an advanced tactical tablet with intelligence constrained by legitimate in-game sources. | Approved |
 | D-009 | Hacking interface visual direction is hybrid military-cyber. | Approved |
-| D-010 | Prefer open-source/CC0 assets after checking the actual licence and recording provenance. | Approved |
+| D-010 | Prefer open-source/CC0 assets after checking the actual licence and recording provenance. | Approved |\n| D-011 | Use GitHub Actions CI for development validation and automated tests on pushes and pull requests. | Approved |\n| D-012 | Do not build/export APK or AAB packages during development; defer Android packaging to a separate, manually authorised final release gate. | Approved |
 
 ## Provisional technical choices
 
