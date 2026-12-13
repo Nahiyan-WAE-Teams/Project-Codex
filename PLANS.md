@@ -35,7 +35,7 @@ The product must be a cohesive, complete game, not a sequence of disconnected pr
 
 | Phase | Name | Main outcome | Gate |
 |---|---|---|---|
-| 00 | Project foundation | Reproducible Godot/Android/Git workflow | Project opens, imports and runs a minimal test scene on the available device; export path is verified or a documented blocker is approved |
+| 00 | Project foundation | Reproducible Godot/Android/Git workflow and CI baseline | Project opens, imports and runs a minimal test scene on the available device; GitHub CI validates the project; Android export constraints are documented without producing an APK |
 | 01 | Player and combat | First-person controller, interactions and weapon framework | Movement, touch controls, firing, reload, damage and impacts pass test scene criteria |
 | 02 | Enemy AI | Perception, navigation, patrol, search and combat | Enemies respond consistently to visibility, sound/gameplay stimuli and player actions |
 | 03 | Tactical tablet | Physical tablet interaction, map and contact intelligence | Tablet only displays contacts supported by valid intelligence sources |
@@ -62,7 +62,7 @@ Each phase has a dedicated plan in `plans/`. The active plan must define:
 - Risks and fallback options.
 - Deliverables and status.
 
-Before coding, the agent inspects the repository and presents the execution approach. Code changes require explicit approval. After implementation, the agent reports actual changed files and tests, updates documentation and stops at the phase boundary.
+GitHub Actions is the automated CI environment for pushes and pull requests. CI validates repository structure, then performs pinned-version Godot headless import/parser checks and automated tests as the project becomes available. CI must never export or package Android builds during development. Android APK/AAB packaging is deferred to a separate, manually authorised final release process after the complete game passes its release gates.\n\nBefore coding, the agent inspects the repository and presents the execution approach. Code changes require explicit approval. After implementation, the agent reports actual changed files and tests, updates documentation and stops at the phase boundary.
 
 ## 5. Campaign structure (provisional)
 
@@ -85,6 +85,6 @@ The project is currently in pre-production. Documentation and architecture are b
 
 Use statuses: Planned, In progress, Implemented-unverified, Verified, Blocked. Record evidence for Verified status in `progress/BUILD_LOG.md` and test records.
 
-## 8. Immediate next action
+## 8. CI and build policy\n\n- Development CI: `.github/workflows/ci.yml`.\n- CI runs on pushes, pull requests and manual dispatch.\n- No development APK/AAB exports, build artifacts or release publishing.\n- Android packaging is reserved for the complete release candidate and must use a separate manual release gate.\n- Real Android-device verification remains mandatory where acceptance criteria require it; hosted CI cannot substitute for hardware testing.\n\n## 9. Immediate next action
 
 Complete Phase 00. First inspect the current Godot Android editor version, device compatibility, renderer options, storage access, Git workflow and Android export-template path. Produce a reproducible project skeleton only after those checks. Do not begin full combat or campaign implementation before the foundation gate is passed.
