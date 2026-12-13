@@ -300,13 +300,13 @@ Test layers:
 
 Each test record must identify build/commit, device, engine version, steps, expected result, actual result and evidence.
 
-## 15. Versioning and content updates
+## 15. Continuous integration and build policy\n\nGitHub Actions is the automated CI environment. The initial workflow is `.github/workflows/ci.yml`; its structural validator is `scripts/ci/validate_repository.py`. Once `project.godot` exists, CI requires `.ci/godot-version.txt` and uses that exact Godot 4 version for headless editor import and GDScript parser validation. Add deterministic unit and scene/integration tests as their systems are implemented, using `tests/run_tests.gd` as the initial test-runner convention.\n\nDevelopment CI must not export Android packages, create APK/AAB files, upload build artifacts or publish releases. Android packaging is deferred to a separate, manually authorised final release workflow after all campaign, integration, quality and device gates pass. Keep export templates out of ordinary CI unless a separately approved release task requires them. Hosted CI does not replace real-device testing for touch input, GPU behaviour, memory, thermal stability or battery impact.\n\n## 16. Versioning and content updates
 
 Use Git for source and documentation. Avoid committing generated import caches or large build outputs unless required. Establish Git LFS or another asset-storage policy only after checking storage limits and workflow support.
 
 Future content packs may use PCK/ZIP or another validated packaging approach. Define manifest/version/dependency/integrity rules before promising downloadable updates.
 
-## 16. External technical references
+## 17. External technical references
 
 Use official documentation as the primary reference and check version-specific pages before implementation:
 - Godot Android editor: https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html
@@ -317,7 +317,7 @@ Use official documentation as the primary reference and check version-specific p
 
 If a referenced URL changes or is invalid, find the current official equivalent and update this list. Do not treat documentation as proof that the installed device workflow has passed.
 
-## 17. Architecture decision process
+## 18. Architecture decision process
 
 Any material change to engine version, renderer, language, save format, global state ownership, asset packaging or mission data model requires a written decision containing:
 - Current problem.
