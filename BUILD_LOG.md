@@ -104,3 +104,19 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
 - Updated the existing downloader to reuse only cached files whose SHA-256 matches the generated manifest before safe extraction.
 - Updated the asset workflow to resolve, pin, validate, extract and upload a 14-day review artifact. It does not commit downloaded binaries or generate APKs.
 - The first live workflow run is queued. No asset download or import is claimed complete until that run and artifact are inspected.
+
+
+## 2026-12-13 — First complete Poly Haven asset batch verified
+
+- The first resolver run correctly exposed that a GLTF JSON file alone was incomplete because its external binary buffer was missing. That run was not accepted as a usable asset batch.
+- Updated the resolver to discover and download external GLTF buffers/textures from Poly Haven's dependency metadata, verify each source file's publisher size and MD5, and package the complete GLTF set into a deterministic ZIP.
+- Updated the downloader to validate GLTF JSON, reject missing external dependencies and validate GLB headers/lengths.
+- Updated provenance records to preserve Poly Haven variant and dependency metadata.
+- Successful workflow: [run 49119372272](https://github.com/Nahiyan-WAE-Teams/Project-Codex/actions/runs/49119372272).
+- Verified complete extracted payload sizes: Modular Industrial Pipes 01 — 4,823,938 bytes; Barrel 02 — 421,518 bytes; Barrel 03 — 574,136 bytes.
+- SHA-256 of packaged archives:
+  - Modular Industrial Pipes 01: `ea070193af040c93dfa4ec8acd6123fc7a7e0cf4fc745bf6164ce8a500ec8591`
+  - Barrel 02: `7a3d6fa56662e273b1569cf3a8cb4ec4930c53637dde285669e252da215f816e`
+  - Barrel 03: `5ef6e2ac5bd11dcd82b90c5043c7b0b0c950bfeb1bebde11880b9f3871acf70f`
+- Uploaded review artifact: `project-codex-polyhaven-batch-8`, 5,458,474 bytes, expires 2026-12-27.
+- Status boundary: files are downloaded and structurally validated as complete glTF sets. They have not yet been imported into a Godot project, optimised, collision-configured or tested on the target Android device.
