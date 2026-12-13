@@ -10,3 +10,10 @@
 
 ### Weapon acquisition decision
 Keep firearm mesh, weapon mechanism animation, first-person arms, hand pose/IK, muzzle/slide/bolt/reload choreography and sound as separate acceptance requirements. A rigged gun model does not prove a useful FPS viewmodel, and a weapon-only animation does not provide arms. The next weapon batch should begin with one complete pistol/rifle test set, inspect its actual clips, and only then scale to the wider arsenal. Do not put non-CC0 LiminalProps files into the CC0-only manifest without changing the licensing workflow and recording the exact redistribution restrictions.
+
+
+## Global production art gate (2026-12-13)
+
+The user's non-negotiable requirement applies to every asset category, not only characters: all production assets must look realistic and belong to one grounded modern military visual identity. Reject Minecraft-like, Roblox-like, toy-like, cartoonish and deliberately simplistic low-poly presentation. Optimised realistic meshes are acceptable when the rendered result remains credible. This applies to humans, weapons, vehicles, aircraft, buildings, interiors, terrain, vegetation, props, equipment, electronics, effects and UI presentation.
+
+A candidate is not production-approved from its marketplace thumbnail or licence label. Inspect actual geometry/render, texture/material quality, scale, topology, rigging/weights and animation compatibility where relevant, plus Godot import and Android performance. A realistic but unrigged soldier is not a production character; a rigged but stylised soldier fails the visual gate.
