@@ -41,3 +41,17 @@ This file records approved project decisions. Proposed ideas are not approved de
 - **Migration/compatibility impact:**
 - **Validation/evidence:**
 - **Approved by:**
+
+
+## Decision: Global realistic art direction and commercial-safe asset intake
+
+**Date:** 2026-12-13  
+**Status:** Approved
+
+All production assets across every category must use a realistic, grounded modern military visual direction. Minecraft-like, Roblox-like, cartoonish, toy-like and deliberately simplistic low-poly assets are rejected. Optimised realistic assets are acceptable only if their final in-game appearance remains credible.
+
+Asset licensing prioritises commercial release safety from the beginning. Preferred licence is CC0-1.0. The approved intake allowlist additionally permits CC BY 4.0, MIT, Apache-2.0, BSD-2-Clause and BSD-3-Clause after item-level evidence and obligations review. Non-commercial, personal-use-only, unknown/ambiguous and unapproved share-alike/custom licences are rejected unless separately approved after legal review.
+
+Each asset requires verified commercial use, redistribution, modification and attribution status, exact source/licence evidence, SHA-256, archive/dependency inspection, visual/technical inspection, Godot import, integration and Android-device acceptance as applicable. Status must distinguish discovery, acquisition, inspection, import, integration and device acceptance.
+
+Reference: ASSET_QUALITY_STANDARD.md and ASSET_PIPELINE.md.
