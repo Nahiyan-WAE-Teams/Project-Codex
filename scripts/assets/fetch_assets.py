@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch exact, SHA-256-pinned CC0 assets listed in assets/manifest.json."""
+"""Fetch exact, SHA-256-pinned assets under the approved commercial-use policy."""
 import argparse
 import hashlib
 import json
@@ -16,6 +16,10 @@ MAX_DOWNLOAD = 1024 * 1024 * 1024
 MAX_UNPACKED = 2 * 1024 * 1024 * 1024
 MAX_FILES = 20000
 CHUNK = 1024 * 1024
+ACCEPTED_LICENSES = {
+    "CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0",
+    "BSD-2-Clause", "BSD-3-Clause"
+}
 
 class AssetError(Exception):
     pass
@@ -34,8 +38,10 @@ def safe_relative(value, label):
 def validate_manifest(data):
     if not isinstance(data, dict) or data.get("schema_version") != 1:
         raise AssetError("Manifest schema_version must be 1")
-    if data.get("policy", {}).get("accepted_licenses") != ["CC0-1.0"]:
-        raise AssetError("Only CC0-1.0 is accepted by this pipeline")
+    policy = data.get("policy", {})
+    accepted = policy.get("accepted_licenses")
+    if not isinstance(accepted, list) or not accepted or set(accepted) - ACCEPTED_LICENSES:
+        raise AssetError("Manifest requests a licence outside the approved commercial-use allowlist")
     assets = data.get("assets")
     if not isinstance(assets, list):
         raise AssetError("Manifest assets must be a list")
@@ -51,8 +57,16 @@ def validate_manifest(data):
         if item["id"] in seen:
             raise AssetError("Duplicate asset id: " + item["id"])
         seen.add(item["id"])
-        if item.get("license_id") != "CC0-1.0":
-            raise AssetError(item["id"] + ": licence must be CC0-1.0")
+        license_id = item.get("license_id")
+        if license_id not in ACCEPTED_LICENSES or license_id not in accepted:
+            raise AssetError(item["id"] + ": licence is not in the approved manifest allowlist")
+        for field in ("commercial_use", "redistribution_allowed", "modification_allowed"):
+            if item.get(field) is not True:
+                raise AssetError(item["id"] + ": " + field + " must be explicitly verified true")
+        if not isinstance(item.get("attribution_required"), bool):
+            raise AssetError(item["id"] + ": attribution_required must be explicitly recorded")
+        if item["attribution_required"] and not str(item.get("attribution_text", "")).strip():
+            raise AssetError(item["id"] + ": required attribution_text is missing")
         digest = item["sha256"].lower()
         if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             raise AssetError(item["id"] + ": invalid SHA-256")
@@ -204,7 +218,7 @@ def main():
     try:
         data = json.loads(args.manifest.read_text(encoding="utf-8"))
         assets = validate_manifest(data)
-        print("Manifest valid: " + str(len(assets)) + " approved CC0 entries.")
+        print("Manifest valid: " + str(len(assets)) + " commercially eligible approved entries.")
         if args.validate_only:
             return 0
         if not assets:
@@ -251,9 +265,11 @@ def main():
                     temporary.cleanup()
             record = {key: item.get(key) for key in (
                 "id", "name", "category", "author", "source_page",
-                "license_id", "license_url", "sha256", "polyhaven_asset_id",
-                "polyhaven_file_variant", "polyhaven_file_size", "polyhaven_md5",
-                "polyhaven_dependencies"
+                "license_id", "license_url", "commercial_use",
+                "redistribution_allowed", "modification_allowed",
+                "attribution_required", "attribution_text", "sha256",
+                "polyhaven_asset_id", "polyhaven_file_variant",
+                "polyhaven_file_size", "polyhaven_md5", "polyhaven_dependencies"
             )}
             (destination / "ASSET_SOURCE.json").write_text(
                 json.dumps(record, indent=2) + "\n", encoding="utf-8"
@@ -262,15 +278,16 @@ def main():
             print("Fetched and verified " + item["id"] + " (" + checksum + ")")
         lines = [
             "# PROJECT CODEX — Third-party asset register", "",
-            "| Asset | Category | Author | Source | Licence | SHA-256 |",
-            "|---|---|---|---|---|---|"
+            "| Asset | Category | Author | Source | Licence | Attribution | SHA-256 |",
+            "|---|---|---|---|---|---|---|"
         ]
         for record in records:
             lines.append(
                 "| " + record["name"] + " | " + record["category"] + " | " +
                 record["author"] + " | [source](" + record["source_page"] +
-                ") | [CC0](" + record["license_url"] + ") | `" +
-                record["sha256"] + "` |"
+                ") | [" + record["license_id"] + "](" + record["license_url"] +
+                ") | " + ("Required: " + record["attribution_text"] if record["attribution_required"] else "No") +
+                " | `" + record["sha256"] + "` |"
             )
         (args.output / "THIRD_PARTY_ASSETS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         return 0
