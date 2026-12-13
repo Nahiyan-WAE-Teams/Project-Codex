@@ -16,7 +16,7 @@ Establish a reproducible Godot 4 project and Android-first development workflow 
 - Test project creation, import, GDScript parsing and debugging.
 - Compare Compatibility and Mobile renderer on a representative minimal scene where supported.
 - Verify Git workflow from Android/Termux.
-- Verify export templates, Android export preset, APK build, install and launch.
+- Document Android export-template, preset and signing requirements for the eventual final release; do not build or export an APK during development.
 - Establish project directories, naming conventions, ignore rules and backups.
 - Record baseline performance.
 
@@ -62,7 +62,7 @@ Establish a reproducible Godot 4 project and Android-first development workflow 
 
 ## Required report
 
-List device/editor versions, project files, renderer comparison, Git commands tested, export result, APK install result, measured observations, unresolved blockers and recommended next action.
+List device/editor versions, project files, renderer comparison, Git commands tested, CI run result, documented final export requirements, measured observations, unresolved blockers and recommended next action.
 
 ## Stop condition
 
