@@ -1,6 +1,6 @@
 # PROJECT CODEX — Asset Acquisition Pipeline
 
-**Status:** Manifest validator and GitHub Actions acquisition workflow have passed CI validation. The workflow has not yet completed a real asset download because the manifest remains empty.
+**Status:** A Poly Haven resolver now reads the official asset and file APIs, downloads an explicitly selected GLTF variant, verifies publisher-provided size/MD5, calculates SHA-256 from the downloaded bytes, generates a pinned manifest, and passes the cached bytes through the existing safe extractor. The first live acquisition run is pending.
 
 ## Licence policy
 
@@ -24,15 +24,17 @@ See [assets/CANDIDATES.md](assets/CANDIDATES.md). These are research candidates,
 2. Obtain its exact downloadable file URL and publisher metadata.
 3. In a trusted review environment, download once, calculate SHA-256, inspect archive contents and confirm the included licence evidence.
 4. Add the pinned entry to assets/manifest.json.
-5. Push the manifest change or manually run PROJECT CODEX Asset Acquisition.
-6. GitHub Actions validates the manifest, downloads listed entries, checks SHA-256, enforces HTTPS host allowlists, safely extracts ZIP archives and writes provenance records.
-7. The workflow uploads a 14-day artifact for review and deliberate import into Godot.
+5. Add the exact Poly Haven asset ID and requested file format to `assets/polyhaven-selection.json`.
+6. GitHub Actions resolves the asset against the live catalogue and file API, checks the model type, downloads the exact selected file, verifies the publisher-reported byte size and MD5 when supplied, and calculates SHA-256 from the actual bytes.
+7. The resolver writes a generated checksum-pinned manifest and resolution report into the workflow staging directory. The generated manifest is an artifact for review; it does not silently rewrite the committed manifest.
+8. The existing downloader validates the generated manifest, reuses the already-downloaded archive only after independently verifying SHA-256, safely extracts ZIPs, and writes provenance records.
+9. The workflow uploads the assets, generated manifest and resolution report as a 14-day artifact for review and deliberate import into Godot.
 
 The Poly Haven API's file metadata hash is not a substitute for the pipeline's required SHA-256 digest. Do not put an unverified or guessed digest into the manifest.
 
 ## Safety
 
-- HTTPS only; every redirect host must be allowlisted.
+- HTTPS only; every download redirect hop must remain on the explicit Poly Haven API/download host allowlist.
 - CC0-1.0 only; SHA-256 required; no floating latest URLs.
 - Download and extraction size limits.
 - ZIP path traversal, symlink and suspicious compression-ratio checks.
@@ -55,4 +57,5 @@ Assets are staged as a downloadable workflow artifact, not silently committed as
 - Manifest exists and is intentionally empty pending checksum-pinned entries.
 - Downloader implements checksum verification and safe extraction.
 - CI and asset workflow validation have passed on the current blueprint branch.
-- Actual remote asset download and Godot import remain untested.
+- The Poly Haven live resolver and first real download are awaiting the first workflow run.
+- Godot import and target-device performance remain untested.
