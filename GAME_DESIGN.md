@@ -56,7 +56,7 @@ Gameplay identity:
 - Uses field equipment and mission-specific tools.
 - Can be injured, detected, cut off from communications and forced to adapt.
 
-The protagonist does not have a companion squad. No support character follows, fights beside or physically joins him in missions.
+The protagonist does not have a companion squad. No support character follows, fights beside or physically joins the protagonist in missions.
 
 ## 4. Core gameplay loop
 
