@@ -93,3 +93,14 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
 - Manifest and workflow configuration have been committed.
 - A real remote asset download and successful GitHub Actions run have not yet been observed.
 - The manifest is empty, so no game assets have been downloaded.
+
+
+## 2026-12-13 — Poly Haven live asset resolver
+
+- Added `scripts/assets/prepare_polyhaven.py` to resolve explicitly selected model IDs against Poly Haven's public catalogue and file APIs.
+- Added `assets/polyhaven-selection.json` with the first three model candidates: Modular Industrial Pipes 01, Barrel 02 and Barrel 03.
+- Resolver selects an explicit GLTF variant, checks the publisher-reported download size and MD5 when supplied, computes SHA-256 from the downloaded bytes, and emits a generated checksum-pinned manifest plus resolution report.
+- Added per-redirect HTTPS host allowlisting for Poly Haven downloads.
+- Updated the existing downloader to reuse only cached files whose SHA-256 matches the generated manifest before safe extraction.
+- Updated the asset workflow to resolve, pin, validate, extract and upload a 14-day review artifact. It does not commit downloaded binaries or generate APKs.
+- The first live workflow run is queued. No asset download or import is claimed complete until that run and artifact are inspected.
