@@ -23,6 +23,11 @@ jobs:
           python-version: "3.12"
       - name: Validate committed manifest
         run: python scripts/assets/fetch_assets.py --validate-only
+      - name: Extract checksum-verified committed CC0 assets
+        run: >-
+          python scripts/assets/fetch_assets.py
+          --manifest assets/manifest.json
+          --output asset-staging/approved-assets
       - name: Resolve selected Poly Haven assets and calculate SHA-256
         run: >-
           python scripts/assets/prepare_polyhaven.py
@@ -34,7 +39,7 @@ jobs:
           python scripts/assets/fetch_assets.py
           --manifest asset-staging/manifest.json
           --validate-only
-      - name: Extract checksum-verified assets
+      - name: Extract checksum-verified Poly Haven assets
         run: >-
           python scripts/assets/fetch_assets.py
           --manifest asset-staging/manifest.json
@@ -43,7 +48,7 @@ jobs:
       - name: Upload staged assets and generated manifest
         uses: actions/upload-artifact@v4
         with:
-          name: project-codex-polyhaven-batch-${{ github.run_number }}
+          name: project-codex-asset-batch-${{ github.run_number }}
           path: asset-staging/
           if-no-files-found: error
           retention-days: 14
