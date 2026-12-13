@@ -163,6 +163,8 @@ def main():
     parser.add_argument("--manifest", type=Path, default=ROOT / "assets" / "manifest.json")
     parser.add_argument("--output", type=Path, default=ROOT / "asset-staging")
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--cache-dir", type=Path, default=None,
+                        help="Reuse verified pre-downloaded archives from this directory")
     args = parser.parse_args()
     try:
         data = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -179,16 +181,34 @@ def main():
             destination = args.output / safe_relative(item["destination"], "destination")
             if destination.exists():
                 raise AssetError(item["id"] + ": refusing to overwrite existing destination")
-            with tempfile.TemporaryDirectory() as temporary:
-                archive = Path(temporary) / "download"
+            cached = None
+            if args.cache_dir is not None and item.get("polyhaven_asset_id"):
+                suffix = Path(item["filename"]).suffix.lower()
+                cached = args.cache_dir / (item["polyhaven_asset_id"] + suffix)
+            if cached is not None and cached.is_file():
+                digest = hashlib.sha256()
+                with cached.open("rb") as source:
+                    for chunk in iter(lambda: source.read(CHUNK), b""):
+                        digest.update(chunk)
+                checksum = digest.hexdigest()
+                if checksum != item["sha256"].lower():
+                    raise AssetError(item["id"] + ": cached archive SHA-256 mismatch")
+                archive = cached
+            else:
+                temporary = tempfile.TemporaryDirectory()
+                archive = Path(temporary.name) / "download"
                 checksum = download(item, archive)
+            try:
                 if item["archive_format"] == "zip":
                     extract_zip(archive, destination, item.get("max_unpacked_bytes", MAX_UNPACKED))
                 else:
                     destination.mkdir(parents=True, exist_ok=True)
                     target = destination / safe_relative(item["filename"], "filename")
                     target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.move(str(archive), target)
+                    shutil.copy2(archive, target)
+            finally:
+                if cached is None:
+                    temporary.cleanup()
             record = {key: item.get(key) for key in (
                 "id", "name", "category", "author", "source_page",
                 "license_id", "license_url", "sha256"
