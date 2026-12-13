@@ -22,7 +22,13 @@ The game should reward:
 
 ## 3. Core product requirements
 
-### 3.1 Player and combat
+### 3.1 Player identity and combat
+- New campaign character selection: male or female realistic playable protagonist.
+- Both character choices have identical gameplay statistics, hitbox/hurtbox rules, equipment capacity and campaign access.
+- Selected character identity persists through saves, checkpoints, mission transitions and cinematics.
+- Character-specific full-body and first-person arms/hands assets are correctly matched.
+- Same 20 missions, objectives, progression and rewards for both choices.
+- 
 - Responsive first-person movement and camera.
 - Touchscreen-first control layout, configurable for device ergonomics.
 - Weapon switching, firing, reload, recoil and weapon feedback.
