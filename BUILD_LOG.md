@@ -101,7 +101,11 @@ No player controller, weapon system, enemy AI, tablet, radio, hacking, mission, 
 
 ## 2026-12-13 — Character, animation and weapon asset research
 
-- Updated assets/CANDIDATES-CHARACTERS-WEAPONS.md with the acquired KinemIQ animation pack and its verification evidence.
+- Documented the KinemIQ animation pack and its acquisition evidence in assets/CANDIDATES-CHARACTERS-WEAPONS.md.
 - Confirmed the 35-clip set provides useful movement, crouch, climb, hit-reaction and death coverage.
 - Confirmed it does not solve the first-person firearm animation requirement: no dedicated first-person arms/hand rig or firearm fire/reload/aim/inspect/switch/malfunction clips.
-- Character models and firearm model archives remain candidate research, not acquired binaries.
+- Researched Mint's Special Forces Soldier: CC0 static GLB, 19,148 triangles, three embedded textures, no skeleton or skin weights. Rejected as an animation-ready character; retained as a visual/rigging reference only.
+- Researched CodeLove's Character Soldier: CC0 rigged GLB with 513 triangles and a stylised presentation. Rejected for final art direction; optional engineering-only fixture, not required because KinemIQ already supplies a richer humanoid rig.
+- Neither candidate was downloaded or added to assets/manifest.json. No hashes were invented.
+- Character model and firearm model archives remain open acquisition tasks.
+- No Godot import, retargeting, or target-device tests have been completed.
