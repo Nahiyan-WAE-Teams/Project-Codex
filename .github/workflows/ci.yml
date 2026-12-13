@@ -31,12 +31,23 @@ jobs:
   godot-validation:
     name: Godot headless import and script validation
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('project.godot') != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Detect Godot project
+        id: project
+        shell: bash
+        run: |
+          if [[ -f project.godot ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No project.godot yet; Godot validation is deferred until Phase 00 creates the project."
+          fi
+
       - name: Read pinned Godot version
         id: godot-version
+        if: ${{ steps.project.outputs.exists == 'true' }}
         shell: bash
         run: |
           if [[ ! -s .ci/godot-version.txt ]]; then
@@ -50,18 +61,22 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Install pinned Godot
+        if: ${{ steps.project.outputs.exists == 'true' }}
         uses: chickensoft-games/setup-godot@v2
         with:
           version: ${{ steps.godot-version.outputs.version }}
           use-dotnet: false
           include-templates: false
       - name: Verify Godot version
+        if: ${{ steps.project.outputs.exists == 'true' }}
         run: |
           godot --version
           test "$(godot --version | tr -d '\r')" = "${{ steps.godot-version.outputs.version }}"
       - name: Import project and validate GDScript
+        if: ${{ steps.project.outputs.exists == 'true' }}
         run: godot --headless --editor --path . --quit
       - name: Run project test suite when present
+        if: ${{ steps.project.outputs.exists == 'true' }}
         shell: bash
         run: |
           if [[ -f tests/run_tests.gd ]]; then
