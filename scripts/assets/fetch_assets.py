@@ -158,6 +158,41 @@ def extract_zip(archive, destination, limit):
             with bundle.open(entry) as source, output.open("wb") as target:
                 shutil.copyfileobj(source, target, CHUNK)
 
+def validate_gltf_tree(root):
+    """Reject incomplete glTF downloads whose external buffers/textures are absent."""
+    candidates = list(root.rglob("*.gltf")) + list(root.rglob("*.glb"))
+    if not candidates:
+        raise AssetError("Selected model download contains no .gltf or .glb model")
+    for model in candidates:
+        if model.suffix.lower() == ".glb":
+            with model.open("rb") as source:
+                header = source.read(12)
+            if len(header) != 12 or header[:4] != b"glTF":
+                raise AssetError("Invalid GLB header: " + str(model))
+            version = int.from_bytes(header[4:8], "little")
+            declared_length = int.from_bytes(header[8:12], "little")
+            if version != 2 or declared_length != model.stat().st_size:
+                raise AssetError("Invalid GLB version or length: " + str(model))
+            continue
+        try:
+            document = json.loads(model.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise AssetError("Invalid glTF JSON: " + str(model)) from error
+        references = []
+        references.extend(item.get("uri") for item in document.get("buffers", []) if isinstance(item, dict))
+        references.extend(item.get("uri") for item in document.get("images", []) if isinstance(item, dict))
+        for uri in references:
+            if not uri or uri.startswith("data:"):
+                continue
+            parsed = urllib.parse.urlparse(uri)
+            if parsed.scheme or parsed.netloc or parsed.path.startswith(("/", "\\\\")):
+                raise AssetError("External or absolute glTF dependency rejected: " + uri)
+            dependency = (model.parent / Path(urllib.parse.unquote(parsed.path))).resolve()
+            if root.resolve() not in dependency.parents and dependency != root.resolve():
+                raise AssetError("glTF dependency escapes asset directory: " + uri)
+            if not dependency.is_file():
+                raise AssetError("Missing glTF dependency: " + uri + " referenced by " + str(model))
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, default=ROOT / "assets" / "manifest.json")
@@ -206,6 +241,11 @@ def main():
                     target = destination / safe_relative(item["filename"], "filename")
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(archive, target)
+                if item.get("polyhaven_asset_id"):
+                    validate_gltf_tree(destination)
+                    total_bytes = sum(path.stat().st_size for path in destination.rglob("*") if path.is_file())
+                    print("Validated complete glTF model " + item["polyhaven_asset_id"] +
+                          ": " + str(total_bytes) + " extracted bytes")
             finally:
                 if cached is None:
                     temporary.cleanup()
