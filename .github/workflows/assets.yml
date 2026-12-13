@@ -1,0 +1,33 @@
+name: PROJECT CODEX Asset Acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/manifest.json"
+      - "scripts/assets/fetch_assets.py"
+      - ".github/workflows/assets.yml"
+permissions:
+  contents: read
+concurrency:
+  group: codex-assets-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate-and-fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate asset manifest
+        run: python scripts/assets/fetch_assets.py --validate-only
+      - name: Fetch approved CC0 assets
+        run: python scripts/assets/fetch_assets.py
+      - name: Upload staged assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-codex-approved-assets-${{ github.run_number }}
+          path: asset-staging/
+          if-no-files-found: warn
+          retention-days: 14
