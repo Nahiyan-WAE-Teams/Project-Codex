@@ -1,0 +1,77 @@
+name: Character Visual Review
+
+on:
+  push:
+    branches:
+      - tools/character-visual-review
+    paths:
+      - .github/workflows/character-visual-review.yml
+      - scripts/assets/render_character_review.py
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful character-candidate workflow run ID"
+        required: true
+        default: "49122742936"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: codex-character-visual-review
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Import and render character candidates in Blender
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout PROJECT CODEX
+        uses: actions/checkout@v4
+
+      - name: Install Blender, NumPy and ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy imagemagick
+          blender --version
+          python3 -c "import numpy; print('System NumPy:', numpy.__version__)"
+
+      - name: Download generated character artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: project-codex-character-candidates-4
+          path: candidate_bundle
+          run-id: ${{ github.event.inputs.source_run_id || '49122742936' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render rest poses and rifle animation snapshots
+        env:
+          PYTHONPATH: /usr/lib/python3/dist-packages
+        run: |
+          mkdir -p review_output
+          blender --background --factory-startup --python scripts/assets/render_character_review.py -- candidate_bundle/operative_female_candidate.glb candidate_bundle/operative_male_candidate.glb review_output
+
+      - name: Build visual review montages
+        run: |
+          montage \
+            review_output/female_front.png review_output/female_side.png review_output/female_rear.png \
+            review_output/male_front.png review_output/male_side.png review_output/male_rear.png \
+            -set label '%f' -font DejaVu-Sans -pointsize 16 \
+            -geometry 600x800+8+8 -tile 3x2 \
+            review_output/character_pair_review_montage.jpg
+          montage \
+            review_output/female_rifle_idle.png review_output/female_rifle_aim.png review_output/female_rifle_reload.png \
+            review_output/male_rifle_idle.png review_output/male_rifle_aim.png review_output/male_rifle_reload.png \
+            -set label '%f' -font DejaVu-Sans -pointsize 16 \
+            -geometry 600x800+8+8 -tile 3x2 \
+            review_output/rifle_animation_pose_montage.jpg
+
+      - name: Upload visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-codex-character-visual-review
+          path: review_output/
+          if-no-files-found: error
+          retention-days: 14
