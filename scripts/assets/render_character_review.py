@@ -107,7 +107,7 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
     scene.camera = camera
     camera.data.type = "ORTHO"
     # Fit the projected character width, not its full 3-axis bounding-box diagonal.
-    camera.data.ortho_scale = max(width, depth) * 1.20
+    camera.data.ortho_scale = height * 1.35
 
     views = {
         "front": Vector((center.x, center.y - height * 3.5, target[2])),
