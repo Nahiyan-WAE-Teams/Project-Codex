@@ -200,6 +200,10 @@ def resolve_one(asset_id, fmt, meta, files, cache_dir):
         "source_page": "https://polyhaven.com/a/" + asset_id,
         "license_id": "CC0-1.0",
         "license_url": "https://polyhaven.com/license",
+        "commercial_use": True,
+        "redistribution_allowed": True,
+        "modification_allowed": True,
+        "attribution_required": False,
         "author": ", ".join((meta.get("authors") or {}).keys()) or "Poly Haven contributor not identified",
         "filename": filename,
         "sha256": sha,
@@ -254,7 +258,10 @@ def main():
         manifest = {
             "schema_version": 1,
             "policy": {
-                "accepted_licenses": ["CC0-1.0"],
+                "accepted_licenses": [
+                    "CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0",
+                    "BSD-2-Clause", "BSD-3-Clause"
+                ],
                 "require_sha256": True,
                 "require_source_page": True,
                 "require_license_evidence": True
