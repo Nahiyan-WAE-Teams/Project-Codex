@@ -119,7 +119,7 @@ A successful action must update the mission's actual world state. A disabled cam
 - Modular, maintainable GDScript and scene architecture.
 - Reusable data-driven definitions where useful.
 - Controlled memory, draw calls, particles, decals and active AI updates.
-- Repeatable project import, validation and Android export workflow.
+- Repeatable GitHub Actions CI for repository validation, Godot headless import/parser checks and automated gameplay tests.\n- Android packaging deferred until the complete game is ready for final release; no development APK/AAB builds.
 - No untracked third-party asset licensing.
 
 ## 6. Target device and performance goals
@@ -156,7 +156,7 @@ The product is ready for release only when:
 2. Core gameplay systems work and integrate.
 3. Critical bugs and progression blockers are resolved.
 4. Saves, loading and mission transitions pass verification.
-5. Android builds install and launch on supported target devices.
+5. The complete release candidate is packaged as an Android build, then installs and launches on supported target devices. No APK/AAB is produced during development.
 6. Performance and memory targets are measured and documented.
 7. Assets have verified licences and required attribution.
 8. Release packaging, versioning and recovery procedures are documented.
