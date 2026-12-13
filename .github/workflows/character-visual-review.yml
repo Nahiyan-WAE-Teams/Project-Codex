@@ -31,15 +31,12 @@ jobs:
       - name: Checkout PROJECT CODEX
         uses: actions/checkout@v4
 
-      - name: Install Blender and ImageMagick
+      - name: Install Blender, NumPy and ImageMagick
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender imagemagick
+          sudo apt-get install -y blender python3-numpy imagemagick
           blender --version
-
-      - name: Install NumPy into Blender's embedded Python
-        run: |
-          blender --background --python-expr "import ensurepip; ensurepip.bootstrap(); from pip._internal.cli.main import main; raise SystemExit(main(['install', '--user', 'numpy']))"
+          python3 -c "import numpy; print('System NumPy:', numpy.__version__)"
 
       - name: Download generated character artifact
         uses: actions/download-artifact@v4
@@ -50,6 +47,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Render front, side and rear inspection views
+        env:
+          PYTHONPATH: /usr/lib/python3/dist-packages
         run: |
           mkdir -p review_output
           blender --background --factory-startup --python scripts/assets/render_character_review.py -- candidate_bundle/operative_female_candidate.glb candidate_bundle/operative_male_candidate.glb review_output
