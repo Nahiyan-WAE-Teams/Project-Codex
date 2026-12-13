@@ -35,7 +35,7 @@ As systems are implemented, add deterministic unit tests and scene/integration t
 
 ## Asset acquisition
 
-The separate workflow .github/workflows/assets.yml downloads only individually approved CC0-1.0 entries listed in assets/manifest.json. It requires pinned SHA-256 hashes, HTTPS URLs, explicit host allowlists and source/licence evidence. It safely stages files as a 14-day workflow artifact; it does not commit binaries to Git. The ordinary CI workflow validates the manifest only and never downloads assets.
+The separate workflow .github/workflows/assets.yml downloads only individually approved assets under the commercial-safe allowlist (CC0-1.0, CC BY 4.0, MIT, Apache-2.0, BSD-2-Clause and BSD-3-Clause). It requires explicit verified commercial-use, redistribution and modification permissions, attribution records, pinned SHA-256 hashes, HTTPS URLs, explicit host allowlists and source/licence evidence. Non-commercial, personal-use-only, unknown and unapproved share-alike/custom terms fail closed. It safely stages files as a 14-day workflow artifact; it does not commit binaries to Git. The ordinary CI workflow validates the manifest only and never downloads assets.
 
 ## Security and permissions
 
