@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
       - name: Validate repository structure
         run: python scripts/ci/validate_repository.py
+      - name: Validate asset manifest without downloading
+        run: python scripts/assets/fetch_assets.py --validate-only
 
   godot-validation:
     name: Godot headless import and script validation
