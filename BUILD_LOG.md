@@ -29,6 +29,7 @@ This log records verified repository and implementation work. It must not be use
 - [x] Game design baseline.
 - [x] Technical architecture proposal.
 - [x] Build log initialization.
+- [x] Architecture/product decision register (`progress/DECISIONS.md`).
 - [x] Detailed phase execution plans (Phases 00–10).
 - [ ] Review documentation branch and merge to main.
 - [ ] Phase 00 technical validation on target Android device.
