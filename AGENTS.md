@@ -14,7 +14,7 @@
 - The approximate 2 GB installed-size figure is a content-planning target, not a quota or a reason to add waste.
 - The protagonist is the only field operative controlled by the player. Support personnel remain remote and communicate by radio or digital channels only.
 
-The canonical product requirements live in `GOALS.md`, `docs/GAME_DESIGN.md`, and `docs/TECHNICAL_ARCHITECTURE.md`. The ordered roadmap lives in `PLANS.md`; the active task's detailed execution contract lives in its file under `plans/`.
+The canonical product requirements live in `GOALS.md`, `GAME_DESIGN.md`, and `TECHNICAL_ARCHITECTURE.md`. The ordered roadmap lives in `PLANS.md`; the active task's detailed execution contract lives in its file under `plans/`.
 
 If documents conflict, do not silently choose. Report the conflict and request a decision. Record approved changes in `progress/DECISIONS.md` (create it if absent).
 
@@ -124,6 +124,26 @@ For every third-party asset, record:
 - Repository path.
 
 “Free download” does not mean unrestricted use. Do not commit assets with unclear provenance or incompatible terms. Prefer CC0 or clearly compatible licences after checking the actual asset's terms. Do not copy assets from commercial games.
+
+### 9.1 Mandatory visual quality standard
+
+All production assets must follow a realistic, grounded modern-military visual direction. This is global, not character-only: humans, weapons, attachments, vehicles, helicopters, buildings, interiors, terrain, vegetation, props, electronics, effects, UI and audio presentation must be visually coherent.
+
+Reject Minecraft-like block models, Roblox-like proportions, cartoonish/toy-like presentation and deliberately simplistic low-poly art. Optimised realistic meshes are allowed only when the final rendered result remains credible. Do not accept an asset from a thumbnail alone; inspect the actual model and materials.
+
+For animated characters, a static human mesh is not sufficient. Require a suitable skeleton, skin weights, deformation quality, animation compatibility and first/third-person requirements as applicable. For vehicles and weapons, inspect moving parts, pivots, rigging and animation support rather than assuming a GLB is interactive.
+
+### 9.2 Approved licence policy
+
+Prefer CC0-1.0. The asset pipeline may also accept CC BY 4.0, MIT, Apache-2.0, BSD-2-Clause and BSD-3-Clause only after verifying the exact asset's licence evidence and obligations. CC BY requires complete attribution. Reject non-commercial, personal-use-only, unknown/ambiguous, unapproved custom and share-alike licences unless separately approved after legal review.
+
+For every asset, explicitly verify and record commercial use, redistribution, modification and attribution requirements. Verify dependencies individually. "Free" is not a licence. Do not assume catalogue-wide terms apply to every model. Keep restricted raw assets out of public GitHub.
+
+### 9.3 Asset acceptance stages
+
+Track each asset separately as discovered, licence-verified, downloaded, inspected, engine-imported, integrated, device-accepted and production-approved. Each transition requires evidence. Discovery is not acquisition; acquisition is not integration; import is not Android acceptance.
+
+See ASSET_QUALITY_STANDARD.md and ASSET_PIPELINE.md for the full acceptance checklist.
 
 ## 10. Security and repository hygiene
 

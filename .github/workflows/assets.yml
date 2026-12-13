@@ -1,0 +1,54 @@
+name: PROJECT CODEX Asset Acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/manifest.json"
+      - "assets/polyhaven-selection.json"
+      - "scripts/assets/**"
+      - ".github/workflows/assets.yml"
+permissions:
+  contents: read
+concurrency:
+  group: codex-assets-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate-resolve-and-fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate committed manifest
+        run: python scripts/assets/fetch_assets.py --validate-only
+      - name: Extract checksum-verified committed CC0 assets
+        run: >-
+          python scripts/assets/fetch_assets.py
+          --manifest assets/manifest.json
+          --output asset-staging/approved-assets
+      - name: Resolve selected Poly Haven assets and calculate SHA-256
+        run: >-
+          python scripts/assets/prepare_polyhaven.py
+          --selection assets/polyhaven-selection.json
+          --manifest-out asset-staging/manifest.json
+          --cache-dir asset-cache
+      - name: Validate generated pinned manifest
+        run: >-
+          python scripts/assets/fetch_assets.py
+          --manifest asset-staging/manifest.json
+          --validate-only
+      - name: Extract checksum-verified Poly Haven assets
+        run: >-
+          python scripts/assets/fetch_assets.py
+          --manifest asset-staging/manifest.json
+          --output asset-staging/assets
+          --cache-dir asset-cache
+      - name: Upload staged assets and generated manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-codex-asset-batch-${{ github.run_number }}
+          path: asset-staging/
+          if-no-files-found: error
+          retention-days: 14
