@@ -171,3 +171,27 @@ The public repository is currently public. The strict intake policy blocks known
 - Added the research table and rejection rationale to assets/CANDIDATES-CHARACTERS-WEAPONS.md.
 - The feature remains design-approved but not implemented. No character binaries were downloaded; no hashes generated; no Godot import or Android test performed.
 - No APK was built.
+
+
+## 2026-12-13 — Free realistic character pipeline research
+
+**Status:** Research documented on branch `docs/free-character-pipeline`; no character binaries acquired and no game implementation performed.
+
+### New findings
+- Identified [Ara 3D Gen](https://github.com/Jijjy/humanoid-maker), a self-hosted MIT character generator using MakeHuman-derived CC0-1.0 character data. Its documented feature set includes male/female generation, detailed human morphs, clothing options, game-rig export, a weapon socket and 117 animations including a shooter set. The bundled asset licence file was inspected and identifies MakeHuman-derived character data as CC0-1.0; CMU motion-capture data has separate terms and acknowledgement requirements.
+- Ara setup is documented as Node 20+ with approximately 420 MB of source character data and approximately 85 MB generated public assets. GitHub Actions is a plausible evaluation environment, but runner feasibility, exact upstream revision, dependency licences and reproducibility remain untested.
+- Identified [Marrow](https://marrowrig.com/characters/) as a free source of male/female rigged human base bodies and a large animation library. Its commercial-use guide permits game use and modification but prohibits standalone redistribution. Human base bodies are underwear-clad and require proper clothing.
+- Identified [Vinish.Dev rigged people](https://vinish.dev/free-3d-models/people): 17-bone CC BY 4.0 GLBs with Idle/Walk/Run; includes a male soldier and female civilian models. Kept as a secondary NPC/technical candidate because the rig is limited and it is not a matched tactical protagonist pair.
+- Rechecked Mint realistic CC0 catalogues. Their realistic-character category states that these are static meshes without skeletons, so they are not animation-ready player characters.
+
+### Repository changes
+- Added `assets/CHARACTER-PIPELINE-RESEARCH.md` with source findings, licence boundaries, candidate decisions and a staged evaluation plan.
+- Updated `ASSET_PIPELINE.md` with free character-generation sources and the zero-budget rule.
+- Updated `progress/DECISIONS.md` with the user's confirmed ৳0 asset-budget constraint.
+
+### Explicit limitations
+- No Ara/Marrow/Vinish/Mint model file was downloaded.
+- No new SHA-256 hashes were generated.
+- No character was visually approved, imported into Godot, rig-tested, retargeted, equipped or profiled on Android.
+- The male/female protagonist feature remains design-approved but unimplemented.
+- No APK/AAB was built.
