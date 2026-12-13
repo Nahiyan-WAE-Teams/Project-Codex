@@ -24,6 +24,7 @@
       "archive_format": "zip",
       "allowed_hosts": [
         "huggingface.co",
+        "us.aws.cdn.hf.co",
         "cas-bridge.xethub.hf.co",
         "cdn-lfs.huggingface.co",
         "cdn-lfs-us-1.huggingface.co"
