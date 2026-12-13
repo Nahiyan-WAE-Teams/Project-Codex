@@ -14,7 +14,7 @@
 - The approximate 2 GB installed-size figure is a content-planning target, not a quota or a reason to add waste.
 - The protagonist is the only field operative controlled by the player. Support personnel remain remote and communicate by radio or digital channels only.
 
-The canonical product requirements live in `GOALS.md`, `docs/GAME_DESIGN.md`, and `docs/TECHNICAL_ARCHITECTURE.md`. The ordered roadmap lives in `PLANS.md`; the active task's detailed execution contract lives in its file under `plans/`.
+The canonical product requirements live in `GOALS.md`, `GAME_DESIGN.md`, and `TECHNICAL_ARCHITECTURE.md`. The ordered roadmap lives in `PLANS.md`; the active task's detailed execution contract lives in its file under `plans/`.
 
 If documents conflict, do not silently choose. Report the conflict and request a decision. Record approved changes in `progress/DECISIONS.md` (create it if absent).
 
