@@ -24,6 +24,29 @@ The player is not a one-person army with omniscient information. Success depends
 
 ## 3. Protagonist
 
+### 3.1 Playable character selection
+
+At the start of a new campaign, the player chooses one of two playable protagonist presentations: **male or female**. Both are canonical field operatives within the same campaign framework.
+
+Selection requirements:
+- Both options use realistic, adult human character models consistent with the global asset quality standard. No stylised, toy-like or visibly mismatched models.
+- Both options receive equal gameplay capabilities: movement speed, acceleration, stamina, health, damage, weapon handling, hitbox/hurtbox dimensions for gameplay purposes, interaction reach and equipment capacity.
+- Both options play the same 20-mission campaign, with the same objectives, mission routes, difficulty, unlocks and progression rules.
+- The selection is stored in the campaign save and remains consistent through mission transitions, checkpoints and reloads.
+- The player can preview both characters before confirming a new campaign. The initial implementation locks the choice for that campaign; changing it later requires a deliberate new-campaign/restart flow, not an accidental mid-mission model swap.
+- Character-specific voice/dialogue presentation may differ where authored, but neither character receives less content, weaker information or a gameplay advantage.
+- All tactical clothing, armour, weapons and equipment must fit and deform correctly on both body variants. Equipment must not float, clip badly or change protection values based on character selection.
+
+First-person presentation:
+- The selected protagonist's first-person arms/hands and weapon viewmodel must match the chosen character and equipment.
+- The full-body world model must be available for shadows, reflections, third-person/cinematic shots, vehicles and other contexts where the body is visible.
+- First-person viewmodels and full-body models must share compatible animation/state contracts so weapon actions remain synchronised.
+- If a mission uses a cinematic camera, it must show the selected protagonist rather than a fixed gender-specific character.
+
+Character selection is a visual/narrative identity choice, not a class or stat system. Do not introduce gender-based gameplay bonuses or penalties.
+
+## 3.2 Protagonist identity
+
 The protagonist is the only playable field operative. Name, biography, appearance, voice and detailed narrative history remain to be developed in the campaign-writing phase.
 
 Gameplay identity:
