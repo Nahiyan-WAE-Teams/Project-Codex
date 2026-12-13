@@ -12,18 +12,18 @@ The strongest route found so far is to generate or assemble two compatible reali
 
 ## Candidate A — Ara 3D Gen / MakeHuman pipeline
 
-- Project: [Jijjy/humanoid-maker](https://github.com/Jijjy/humanoid-maker), forked from [olatunde85/3d-gen](https://github.com/olatunde85/3d-gen).
-- Public README describes a self-hosted, MIT-licensed generator with MakeHuman CC0 character data.
-- The documented data includes 900+ morph targets, 219 detail sliders, 20 photo-based skin options, male/female body generation and three detail levels from approximately 5K to 120K triangles.
-- The tool documents clothing/outfit components, recolourable camo fabric, hair, facial hair, facial expressions, a game skeleton with Mixamo-style bone names, a WeaponR socket and 117 animations including a shooter set.
-- Export formats include GLB, FBX and OBJ. The README states generated character exports may be used commercially without attribution.
-- The bundled `scripts/ASSETS_LICENSE.txt` explicitly identifies the MakeHuman-derived base mesh, morph targets, skeleton, skins, eyes, hair and clothing as CC0-1.0. It separately describes CMU motion-capture terms and required acknowledgement for the underlying database; exported characters are stated to be usable commercially without attribution.
-- The README reports automated tests for character generation, GLTF bone/clip checks and headless UI. These are upstream project claims, not tests run by PROJECT CODEX.
-- Setup requires Node 20+, Git and a one-time download/build of approximately 420 MB of MakeHuman data, producing roughly 85 MB of generated public assets. This is a strong fit for a controlled GitHub Actions asset-generation job, subject to runner limits, reproducibility and licence checks.
+- Primary upstream: [olatunde85/3d-gen](https://github.com/olatunde85/3d-gen), pinned for the first PROJECT CODEX evaluation to commit [c89f630](https://github.com/olatunde85/3d-gen/commit/c89f63078333b91d98b051aeebdf931015e0b374). The separately inspected [Jijjy/humanoid-maker](https://github.com/Jijjy/humanoid-maker) is a fork and is not the source pinned by our workflow.
+- Code licence: MIT. Character data: MakeHuman-derived CC0-1.0, as stated in the upstream README and bundled `scripts/ASSETS_LICENSE.txt`. The licence file separately describes CMU motion-capture terms and acknowledgement requirements.
+- The pinned upstream source documents 900+ morph targets, 219 detail sliders, 20 photo-based skin options, male/female body controls, and low/medium/high mesh detail levels from approximately 5K to 120K triangles.
+- The pinned source documents 78 character presets, 44 outfit styles, and 261 animations. The `The Soldier` preset includes a fatigue shirt, fatigue pants, combat boots, tactical vest, helmet and belt. The source parameter model defines gender as 0=female and 1=male, so the same soldier outfit/gear configuration can be exported with a female body parameter. This is a generation hypothesis that must be visually tested, not an approved character pair.
+- The CLI supports deterministic export from JSON parameter files, including GLB, rigged modes, animation clips and detail-level overrides. The project documentation states that Godot 4 loads its rigged animated GLB directly. Upstream test claims are not PROJECT CODEX test results.
+- The game rig is documented as 65 bones with Mixamo-style names, optional facial bones and a `WeaponR` socket. The shooter set includes pistol and rifle idle/aim/fire, rifle reload, aiming locomotion, sprint, crouch aim, grenade throw and death clips. This is a much closer fit than the earlier 24-bone or 17-bone candidates, but actual weapon hand contact and animation quality remain to be reviewed.
+- Setup requires Node 20+, Git and approximately 420 MB of MakeHuman source data, with a generated asset library. We can run it in GitHub Actions and keep generated GLBs as temporary workflow artifacts rather than building assets on the Android phone.
+- No first-person arms/viewmodel are proven by the full-body generator export. A `WeaponR` socket is not a first-person weapon rig.
 
-**Assessment:** Highest-potential path for a matched male/female pair because it can generate both identities from the same data, rig family and export pipeline. Its advertised clothing options and camo fabric do not yet prove the existence of a credible modern tactical uniform, plate carrier, pouches, gloves, boots, helmet or first-person arms. The output's face quality, anatomy, clothing fit, rig deformation, animation coverage and Godot import must be inspected. The repository is a small, recently active fork and must be reviewed before relying on it.
+**Assessment:** Highest-potential route for a matched male/female tactical pair. It has a dedicated soldier preset, a gender parameter and the same rig/export system for both variants. Risks remain: face realism, hands, anatomy, female tactical gear deformation, vest/helmet clipping, texture quality, high-detail mesh cost, actual shooter animation quality and first-person arms. Generated outputs must be inspected before any production approval.
 
-**Decision:** Advance to controlled technical evaluation. Do not call it a production protagonist asset yet. No generated output has been acquired.
+**Decision:** Advance to controlled GitHub Actions generation. The source revision and parameters are pinned in PROJECT CODEX. Generated outputs remain candidates until visual review, animation checks, Godot import and Android profiling pass.
 
 ## Candidate B — Marrow rigging and animation
 
