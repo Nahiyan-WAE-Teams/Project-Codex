@@ -1,7 +1,8 @@
 """Headless Blender import/render pass for PROJECT CODEX character candidates.
 
 Imports the actual skinned GLB through Blender's glTF importer and renders
-front, side and rear views with materials enabled. This is a review aid only.
+front, side and rear views with materials enabled. CPU Cycles avoids GPU/EGL
+requirements on hosted CI runners. This is a review aid, not final approval.
 """
 from __future__ import annotations
 
@@ -75,12 +76,12 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
     depth = max(float(dimensions.y), 0.5)
 
     scene = bpy.context.scene
-    engine_ids = [item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
-    if hasattr(scene, "eevee"):
-        scene.eevee.taa_render_samples = 48
-    scene.render.resolution_x = 900
-    scene.render.resolution_y = 1200
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 16
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = 640
+    scene.render.resolution_y = 960
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
@@ -122,17 +123,18 @@ def render_candidate(glb: Path, gender: str, out_dir: Path):
     actions = sorted(action.name for action in bpy.data.actions)
     materials = sorted({mat.name for obj in mesh_objects for mat in obj.data.materials if mat})
     images = sorted({
-        image.name
+        node.image.name
         for material in bpy.data.materials
         if material.use_nodes and material.node_tree
         for node in material.node_tree.nodes
         if node.type == "TEX_IMAGE" and node.image
-        for image in [node.image]
     })
     report = {
         "candidate": gender,
         "source_file": glb.name,
         "blender_version": bpy.app.version_string,
+        "render_engine": "Cycles CPU",
+        "render_samples": scene.cycles.samples,
         "mesh_objects": len(mesh_objects),
         "armature_objects": len(armatures),
         "vertex_count": sum(len(obj.data.vertices) for obj in mesh_objects),
