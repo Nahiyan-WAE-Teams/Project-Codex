@@ -1,0 +1,73 @@
+name: PROJECT CODEX CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codex-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-validation:
+    name: Repository and documentation validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository structure
+        run: python scripts/ci/validate_repository.py
+
+  godot-validation:
+    name: Godot headless import and script validation
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('project.godot') != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Read pinned Godot version
+        id: godot-version
+        shell: bash
+        run: |
+          if [[ ! -s .ci/godot-version.txt ]]; then
+            echo "::error::.ci/godot-version.txt is required once project.godot exists."
+            exit 1
+          fi
+          VERSION="$(tr -d '[:space:]' < .ci/godot-version.txt)"
+          if [[ ! "$VERSION" =~ ^4\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+            echo "::error::Invalid Godot 4 version in .ci/godot-version.txt: $VERSION"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Install pinned Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ steps.godot-version.outputs.version }}
+          use-dotnet: false
+          include-templates: false
+      - name: Verify Godot version
+        run: |
+          godot --version
+          test "$(godot --version | tr -d '\r')" = "${{ steps.godot-version.outputs.version }}"
+      - name: Import project and validate GDScript
+        run: godot --headless --editor --path . --quit
+      - name: Run project test suite when present
+        shell: bash
+        run: |
+          if [[ -f tests/run_tests.gd ]]; then
+            godot --headless --path . -s res://tests/run_tests.gd
+          else
+            echo "No tests/run_tests.gd test runner exists yet; headless import/parser validation completed."
+          fi
+
+# Deliberately absent: Android export, APK generation, build artifacts and release publishing.
